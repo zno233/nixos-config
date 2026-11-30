@@ -57,10 +57,6 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak";
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nix-packages = {
       url = "github:zno233/nix-packages";
       inputs.nixpkgs.follows = "nixpkgs";

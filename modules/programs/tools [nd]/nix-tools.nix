@@ -3,12 +3,12 @@
   ...
 }:
 {
-  flake-file.inputs = {
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-  };
+  # flake-file.inputs = {
+  #   nix-index-database = {
+  #     url = "github:nix-community/nix-index-database";
+  #     inputs.nixpkgs.follows = "nixpkgs";
+  #   };
+  # };
 
   flake.modules.homeManager.nix-tools =
     {
@@ -16,19 +16,19 @@
       ...
     }:
     {
-      imports = [
-        inputs.nix-index-database.homeModules.nix-index
-      ];
+      # imports = [
+      #   inputs.nix-index-database.homeModules.nix-index
+      # ];
 
-      programs = {
-        nix-index = {
-          enable = true;
-          symlinkToCacheHome = true;
-          enableZshIntegration = false;
-        };
+      # programs = {
+      #   nix-index = {
+      #     enable = true;
+      #     symlinkToCacheHome = true;
+      #     enableZshIntegration = false;
+      #   };
 
-        nix-index-database.comma.enable = true;
-      };
+      #   nix-index-database.comma.enable = true;
+      # };
 
       home.packages = with pkgs; [
         nvd # Nix/NixOS package version diff tool
