@@ -26,7 +26,7 @@
 "Alt+L" = { action = "spawn kotonoha", repeat = false }
 "Alt+F" = { action = "spawn fluxdown", repeat = false }
 "Alt+T" = { action = "spawn Telegram", repeat = false }
-"Alt+Z" = { action = "spawn zorite", repeat = false }
+"Alt+W" = { action = "spawn winc", repeat = false }
 "Alt+N" = { action = "spawn obsidian", repeat = false }
 "Mod+Shift+B" = { action = "spawn kitty btop", repeat = false }
 "Mod+M" = { action = "spawn rox", repeat = false }

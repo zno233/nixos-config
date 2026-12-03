@@ -60,7 +60,7 @@
             DNSStubListener = "yes";
             DNSSEC = "no";
             DNSOverTLS = "opportunistic";
-            Cache = "yes";
+            Cache = "no";
             CacheFromLocalhost = "yes";
             LLMNR = "no";
             MulticastDNS = "no";

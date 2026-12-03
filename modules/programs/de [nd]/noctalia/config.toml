@@ -31,7 +31,7 @@ radius_bottom_left = 16
 radius_bottom_right = 16
 radius_top_left = 0
 radius_top_right = 0
-start = [ "launcher", "workspaces", "group:g1", "weather", "eyecare-widget", "active_window" ]
+start = [ "launcher", "workspaces", "bar", "group:g1", "weather", "eyecare-widget", "active_window" ]
 thickness = 36
 
     [[bar.default.capsule_group]]
@@ -150,6 +150,7 @@ pinned = [
     "brave-origin",
     "org.telegram.desktop",
     "md.obsidian.Obsidian",
+    "winc",
     "dev.zed.Zed",
     "code",
     "com.fluxdown.app",
@@ -179,13 +180,43 @@ widget_order = [
     "lockscreen-widget-0000000000000002",
     "lockscreen-widget-0000000000000007",
     "lockscreen-widget-0000000000000005",
-    "lockscreen-widget-0000000000000008"
+    "lockscreen-widget-0000000000000008",
+    "lockscreen-login-box@HEADLESS-1"
 ]
 
     [lockscreen_widgets.grid]
     cell_size = 16
     major_interval = 4
     visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HEADLESS-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 640.0
+    cy = 538.0
+    output = "HEADLESS-1"
+    placement_height = 720.0
+    placement_width = 1280.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HEADLESS-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
 
     [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
     box_height = 70.0
@@ -210,6 +241,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = false
         show_media = false
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = false
         show_unlock_hint = false
@@ -238,6 +270,7 @@ widget_order = [
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_media_controls = true
         show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
@@ -350,7 +383,16 @@ download_dir = "/home/zno/Pictures/download/92462265"
 island_placement = "attached"
 
 [plugins]
-enabled = [ "notfinaldev/web-search", "cleboost/ssh-launcher", "srounce/systemd" ]
+auto_update = "all"
+enabled = [ "notfinaldev/web-search", "cleboost/ssh-launcher", "srounce/systemd", "noctalia/umbriel-companion" ]
+
+    [[plugins.source]]
+    kind = "git"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    name = "community"
 
 [shell]
 avatar_path = "/home/zno/Pictures/头像/2026-04-18_09-25-08.webp"
@@ -491,6 +533,9 @@ bands = 20
 capsule = true
 capsule_opacity = 0.40000000000000002
 width = 100.0
+
+[widget.bar]
+type = "noctalia/umbriel-companion:bar"
 
 [widget.battery]
 show_label = false

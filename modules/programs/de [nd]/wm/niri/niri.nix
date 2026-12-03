@@ -19,6 +19,14 @@
       ...
     }:
     {
+      # niri-flake 的二进制缓存
+      nix.settings = {
+        substituters = [ "https://niri-epireyn.cachix.org?priority=60" ];
+        trusted-public-keys = [
+          "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
+        ];
+      };
+
       home-manager.sharedModules = [
         inputs.self.modules.homeManager.niri
       ];
@@ -45,14 +53,6 @@
           "org.freedesktop.impl.portal.RemoteDesktop" = "gnome";
           "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
         };
-      };
-
-      # niri-flake 的二进制缓存
-      nix.settings = {
-        substituters = [ "https://niri-epireyn.cachix.org?priority=60" ];
-        trusted-public-keys = [
-          "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
-        ];
       };
     };
 

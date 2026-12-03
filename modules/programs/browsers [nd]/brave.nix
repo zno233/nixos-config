@@ -21,7 +21,6 @@
         BuiltInDnsClientEnabled = false; # 使用系统 DNS
         UserFeedbackAllowed = false;
         FeedbackSurveysEnabled = false;
-        SafeBrowsingExtendedReportingEnabled = false; # 基础 Safe Browsing 仍保留
         AlternateErrorPagesEnabled = false; # 禁用纠错页
 
         # --- 进程与功能裁剪 ---
@@ -57,12 +56,17 @@
         SearchSuggestEnabled = false; # 避免按键泄漏给搜索服务
         WebRtcIPHandling = "disable_non_proxied_udp"; # 防 WebRTC 泄露真实 IP
 
-        # 预取：0=所有网络预取，2=禁用；1 自 Chrome 52 起等同 0（即仍预取）
-        NetworkPredictionOptions = 1;
+        # 预取：0=所有网络预取，2=禁用；1 自 Chrome 52 起被当作 0（仍会预取），不可用于关闭
+        NetworkPredictionOptions = 2;
 
         # --- 自动填充（交给 Bitwarden）---
-        AutofillAddressEnabled = false;
-        AutofillCreditCardEnabled = false;
+        # 改用 AutofillSettings 按 URL 屏蔽；"*" 匹配所有站点，"all" 覆盖全部类型。
+        AutofillSettings = [
+          {
+            url_pattern = "*";
+            blocked_types = [ "all" ];
+          }
+        ];
         PasswordManagerEnabled = false;
 
         # --- 扩展 ---

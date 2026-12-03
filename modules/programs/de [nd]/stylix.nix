@@ -109,6 +109,24 @@
           name = "Papirus-Dark";
           package = pkgs.papirus-icon-theme.override { color = "green"; };
         };
+
+        gtk2 = {
+          # 外部程序（如 kde-gtk-config）可能改写 ~/.gtkrc-2.0，导致激活时
+          # 因旧备份 .gtkrc-2.0.hm-backup 冲突而失败，这里强制覆盖不备份。
+          force = true;
+
+          # 仅包含 HM 不会自动生成的非重复键（font/theme/icon/cursor 由上方生成），
+          # 保持与 gtk-3.0/4.0 的 settings.ini 一致。
+          extraConfig = ''
+            gtk-enable-animations = 1
+            gtk-primary-button-warps-slider = 1
+            gtk-toolbar-style = 3
+            gtk-menu-images = 1
+            gtk-button-images = 1
+            gtk-cursor-blink = 1
+            gtk-cursor-blink-time = 1000
+          '';
+        };
       };
 
       qt.kvantum = {

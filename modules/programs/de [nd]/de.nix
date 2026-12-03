@@ -24,32 +24,30 @@
       # gtk # gtk theme
       kitty # terminal
       nemo # file manager
-      # superfile/superfile         # terminal file manager
       # wm # window manager
       xdg-mimes # xdg config
       stylix # theme
-      # wayscrollshot # A scrolling screenshot tool for Wayland write in Rust
       zsh # shell
-
-      ### de without shell
-      #hyprlock
-      #rofi                 # launcher
-      #wm/hyprland/scripts/scripts # personal scripts
-      #swaylock                    # lock screen
-      #swayosd                     # brightness / volume wiget
-      #swaync              # notification deamon
-      #vicinae           # launcher
-      #waybar-niri                          # status bar
-      #waypaper                    # GUI wallpaper picker
 
       ### using shell (only one active)
       # clavis
       noctalia
       # inir
 
+      ### de without shell
+      #hyprlock
+      #rofi # launcher
+      #wm/hyprland/scripts/scripts # personal scripts
+      #swaylock # lock screen
+      #swayosd # brightness / volume wiget
+      #swaync  # notification deamon
+      #vicinae # launcher
+      #waybar-niri # status bar
+      #waypaper # GUI wallpaper picker
+
       # optinal
       #fish
-      #micro                       # nano replacement
+      #micro # nano replacement
     ];
   };
 }

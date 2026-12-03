@@ -61,6 +61,7 @@ match.app_id = [
   '^md\.obsidian\.Obsidian$',
   '^dev\.zed\.Zed$',
   '^zorite$',
+  '^winc$',
   # 办公
   '^wpsoffice$',
   # 聊天

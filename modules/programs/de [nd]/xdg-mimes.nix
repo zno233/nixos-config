@@ -11,7 +11,7 @@
     let
       defaultApps = {
         browser = [ "brave-origin.desktop" ];
-        text = [ "dev.zed.Zed.desktop" ];
+        text = [ "winc.desktop" ];
         image = [ "imv-dir.desktop" ];
         audio = [ "rox.desktop" ];
         video = [ "mpv.desktop" ];
@@ -160,7 +160,7 @@
       xdg.mimeApps.defaultApplications = associations;
 
       # === Tell the system that .strm is application/x-strm and video/x-strm ===
-      # Otherwise it is treated as text/plain and opened with Zed
+      # Otherwise it is treated as text/plain and opened with winc
       xdg.dataFile."mime/packages/strm.xml".text = ''
         <?xml version="1.0" encoding="UTF-8"?>
         <mime-info xmlns='http://www.freedesktop.org/standards/shared-mime-info'>

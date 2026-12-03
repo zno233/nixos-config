@@ -71,6 +71,7 @@
         vscode-fhs
         jetbrains.idea
         # android-studio
+        winc
 
         ## ── Misc ────────────────────────────────────────────────────
         # postman

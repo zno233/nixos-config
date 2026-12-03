@@ -59,7 +59,7 @@ in
   # zorite = pkgs.callPackage ./apps/zorite { };
   # mark-shot = pkgs.callPackage ./apps/mark-shot { };
 
-  # nixpak 沙箱包装包
+  # nixpak 沙箱包装包（来自gh: ryan4yin/nix-config）
   nixpaks = {
     qq = wrapper pkgs ./nixpaks/qq.nix;
     wechat = wrapper pkgs ./nixpaks/wechat.nix;

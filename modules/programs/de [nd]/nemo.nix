@@ -8,15 +8,15 @@
       home.packages = with pkgs; [ nemo-with-extensions ];
 
       xdg.dataFile = {
-        # 1. 使用 unar 解压文件的 Action
-        "nemo/actions/unar_extract.nemo_action".text = ''
+        # 1. 使用 PeaZip 解压到当前目录的 Action
+        "nemo/actions/peazip_extract.nemo_action".text = ''
           [Nemo Action]
-          Name=Extract with unar
-          Comment=Extract archive (supports passwords in terminal)
-          Exec=kitty --hold unar -o %P %F
-          Icon-Name=archive-extract
+          Name=Extract with PeaZip
+          Comment=Extract archive to current folder (supports passwords)
+          Exec=peazip -ext2here %F
+          Icon-Name=peazip
           Selection=s
-          Extensions=zip;7z;rar;tar;gz;bz2;tar.gz;tar.bz2;tar.xz;xz; # 可以再加几个常见后缀
+          Extensions=zip;7z;rar;tar;gz;bz2;xz;zst;tar.gz;tar.bz2;tar.xz;tar.zst; # 可以再加几个常见后缀
           Quote=double
         '';
         # 2. 在当前目录打开 Kitty 的 Action
@@ -31,16 +31,16 @@
           Quote=double
         '';
         # 3. 使用 VS Code 打开文件/目录的 Action
-        "nemo/actions/vscode.nemo_action".text = ''
-          [Nemo Action]
-          Name=Open with VSCode
-          Comment=Open with Visual Studio Code
-          Exec=code %F
-          Icon-Name=vscode
-          Selection=any
-          Extensions=any;
-          Quote=double
-        '';
+        # "nemo/actions/vscode.nemo_action".text = ''
+        #   [Nemo Action]
+        #   Name=Open with VSCode
+        #   Comment=Open with Visual Studio Code
+        #   Exec=code %F
+        #   Icon-Name=vscode
+        #   Selection=any
+        #   Extensions=any;
+        #   Quote=double
+        # '';
         # 4. 使用 Zed 打开文件/目录
         "nemo/actions/zed.nemo_action".text = ''
           [Nemo Action]
@@ -48,6 +48,17 @@
           Comment=Open with Zed Editor
           Exec=zeditor --new %F
           Icon-Name=zed
+          Selection=any
+          Extensions=any;
+          Quote=double
+        '';
+        # 5.使用 Winc 打开文件/目录
+        "nemo/actions/winc.nemo_action".text = ''
+          [Nemo Action]
+          Name=Open with Winc
+          Comment=Open with Winc
+          Exec=winc %F
+          Icon-Name=winc
           Selection=any
           Extensions=any;
           Quote=double
