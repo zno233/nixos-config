@@ -1,0 +1,186 @@
+@import url("noctalia.css");
+
+/* Material 3 字阶（GTK3 版本）：基础字号由 gtk.font 提供。 */
+
+/* title medium（16px ≈ 12pt）：标题栏 */
+headerbar .title {
+  font-size: 12pt;
+  font-weight: bold;
+}
+
+/* title small（14px ≈ 11pt）：分组标题 */
+.heading {
+  font-size: 11pt;
+  font-weight: bold;
+}
+
+/* body small（12px ≈ 9pt）：说明文字、工具提示 */
+.subtitle,
+.dim-label,
+tooltip {
+  font-size: 9pt;
+}
+
+/* label medium（12px ≈ 9pt）：标签页、菜单快捷键、状态栏 */
+notebook tab,
+menuitem accelerator,
+statusbar {
+  font-size: 9pt;
+}
+
+/* body large（16px ≈ 12pt）：搜索框 */
+entry.search {
+  font-size: 12pt;
+}
+
+/* 等宽文本 */
+.monospace,
+textview.monospace {
+  font-size: 10pt;
+}
+
+/* ---- 形状：与 GTK4 / Qt 使用同一套 Material 3 比例 ----
+ * full（胶囊）、small 8、medium 12、extra-small 4。
+ * 旧主题（如 Colloid）的方角按钮/输入框在这里统一覆盖。
+ *
+ * 注意 -gtk-outline-radius：GTK3 的焦点环不跟随 border-radius，
+ * 主题里按钮写的是 7px。只改 border-radius 会出现「12px 的按钮 +
+ * 7px 的焦点环」两层圆角，聚焦、点击时看着形状不一致。
+ * 偏移 -2px 时环的圆角 = 按钮圆角 - 2。 */
+
+button,
+headerbar button,
+button:hover,
+button:active,
+button:checked,
+button:focus,
+button:backdrop {
+  border-radius: 12px;
+  -gtk-outline-radius: 10px;
+}
+
+entry,
+spinbutton,
+combobox button,
+menuitem,
+notebook > header tab {
+  border-radius: 8px;
+  -gtk-outline-radius: 6px;
+}
+
+/* 悬停/按下只改颜色，形状与过渡曲线统一到 M3 标准（150ms, emphasized-decelerate）。
+ * 主题原本对 outline 的 200ms 动画会让焦点环从外部缩进，圆角又对不上，
+ * 这里只保留背景、文字和阴影的过渡，焦点环即时出现。 */
+
+button,
+headerbar button,
+entry,
+spinbutton,
+combobox,
+menuitem,
+notebook > header tab {
+  transition:
+    background 150ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
+    color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+popover,
+popover.background,
+popover.background > contents {
+  border-radius: 12px;
+}
+
+/* 弹出菜单（GtkMenu）。
+ * GTK3 的菜单窗口本身是方角、主题描边半径又和菜单内容不一致，
+ * 圆角处会露出一圈底色，看着像「填充和边框错位、有缝」。
+ * 这里让外层窗口透明且不画阴影，由 menu 自己画描边和圆角，
+ * 形状与颜色就完全由本模板控制。 */
+.background.csd.popup,
+.background.popup {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+menu,
+.menu {
+  background-color: #{{colors.surface_container.default.hex_stripped}};
+  border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+  border-radius: 12px;
+  padding: 4px;
+}
+
+tooltip {
+  border-radius: 4px;
+}
+
+progressbar trough,
+progressbar progress {
+  border-radius: 9999px;
+}
+
+scrollbar slider {
+  border-radius: 5px;
+}
+
+/* ---- 窗口控制按钮：与 GTK4（zno.css）一致的红绿灯圆点 ----
+ * GTK3 没有 windowcontrols 节点，标题栏按钮是 button.titlebutton；
+ * 这里用和 GTK4 相同的终端色板红/黄/绿，字形用终端背景色。 */
+
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 15px;
+  min-height: 15px;
+  padding: 0;
+  margin: 0 4px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  border-radius: 9999px;
+  color: #{{colors.terminal_background.default.hex_stripped}};
+}
+
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  background-color: #{{colors.terminal_normal_red.default.hex_stripped}};
+}
+
+headerbar button.titlebutton.maximize,
+.titlebar button.titlebutton.maximize {
+  background-color: #{{colors.terminal_normal_yellow.default.hex_stripped}};
+}
+
+headerbar button.titlebutton.minimize,
+.titlebar button.titlebutton.minimize {
+  background-color: #{{colors.terminal_normal_green.default.hex_stripped}};
+}
+
+/* ---- 成组（.linked）的控件：M3 要求独立按钮之间留 8dp ----
+ * 主题把 .linked 的相邻控件拼在一起（共享 1px 描边、间距 0、中间圆角 0）。
+ * 这里拆开：补间距、恢复 12px 圆角，并把主题用来「连接」按钮的左右描边
+ * 设为透明 —— 否则拆开后第二个控件左边会留下一条 15% 的高光线。
+ * 不限定在 headerbar 内：Nemo 的路径栏（地址面包屑）本身就是 headerbar
+ * 之外的一串 .linked 按钮；用 `> * + *` 同时覆盖 entry + button。 */
+
+.linked:not(.vertical) > * + * {
+  margin-left: 6px;
+}
+
+.linked button,
+.linked button:hover,
+.linked button:active,
+.linked button:checked,
+.linked button:focus,
+.linked button:backdrop {
+  border-left-color: transparent;
+  border-right-color: transparent;
+  border-radius: 12px;
+  -gtk-outline-radius: 10px;
+}
+
+/* 窗口控制按钮不参与 disabled 降透明度（与 GTK4 保持一致） */
+headerbar button.titlebutton:disabled,
+.titlebar button.titlebutton:disabled {
+  opacity: 1;
+}

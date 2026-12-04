@@ -1,0 +1,152 @@
+/* zno 用户模板：Firefox/Zen 窗口按钮，风格与 Umbriel 一致。
+ * 改写自 aohg-noctalia-themes；由 firefox-apply.sh 复制到各 profile 的 chrome/，
+ * 再由 userChrome.css 里的 @import 引入。
+ * 尺寸、圆角、间距和 symbol 大小跟随 Umbriel 的 [appearance.title_bar]；
+ * symbol 由 Umbriel 的 cairo 路径（src/scene/title_bar_icon.cpp）生成 SVG，
+ * 颜色取 Umbriel 的 [colors.title_bar] 调色。
+ *
+ * Firefox title-bar buttons are toolbarbutton.titlebar-button with one of
+ * .titlebar-min / .titlebar-max / .titlebar-restore / .titlebar-close. */
+
+toolbarbutton.titlebar-button {
+  -moz-appearance: none !important;
+  -moz-default-appearance: none !important;
+  appearance: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  list-style-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: __ZNO_BUTTON_SIZE__px !important;
+  height: __ZNO_BUTTON_SIZE__px !important;
+  min-width: __ZNO_BUTTON_SIZE__px !important;
+  min-height: __ZNO_BUTTON_SIZE__px !important;
+  margin: 0 __ZNO_BUTTON_GAP_HALF__px !important;
+  padding: 0 !important;
+  align-self: center !important;
+  border-radius: __ZNO_BUTTON_RADIUS__ !important;
+}
+
+.titlebar-buttonbox-container,
+.titlebar-buttonbox {
+  align-items: center !important;
+  margin: 0 3px;
+}
+
+/* Hide the built-in symbol; the generated SVG is drawn as the background. */
+toolbarbutton.titlebar-button > image,
+toolbarbutton.titlebar-button > .toolbarbutton-icon {
+  width: __ZNO_BUTTON_SIZE__px !important;
+  height: __ZNO_BUTTON_SIZE__px !important;
+  min-width: __ZNO_BUTTON_SIZE__px !important;
+  min-height: __ZNO_BUTTON_SIZE__px !important;
+  background-color: transparent !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: __ZNO_BUTTON_SIZE__px __ZNO_BUTTON_SIZE__px !important;
+  border-radius: __ZNO_BUTTON_RADIUS__ !important;
+  color: transparent !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-close {
+  background-color: __ZNO_CLOSE_BACKGROUND__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-close > image,
+toolbarbutton.titlebar-button.titlebar-close > .toolbarbutton-icon {
+  background-image: __ZNO_CLOSE_GLYPH_IMAGE__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-close:hover,
+toolbarbutton.titlebar-button.titlebar-close:hover > image,
+toolbarbutton.titlebar-button.titlebar-close:hover > .toolbarbutton-icon {
+  background-color: __ZNO_CLOSE_BACKGROUND_HOVER__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-close:active,
+toolbarbutton.titlebar-button.titlebar-close:active > image,
+toolbarbutton.titlebar-button.titlebar-close:active > .toolbarbutton-icon {
+  background-color: __ZNO_CLOSE_BACKGROUND_ACTIVE__ !important;
+}
+toolbarbutton.titlebar-button.titlebar-close:hover > image,
+toolbarbutton.titlebar-button.titlebar-close:hover > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-close:active > image,
+toolbarbutton.titlebar-button.titlebar-close:active > .toolbarbutton-icon {
+  background-image: __ZNO_CLOSE_GLYPH_HOVER_IMAGE__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-max,
+toolbarbutton.titlebar-button.titlebar-restore {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-max > image,
+toolbarbutton.titlebar-button.titlebar-max > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-restore > image,
+toolbarbutton.titlebar-button.titlebar-restore > .toolbarbutton-icon {
+  background-image: __ZNO_MAXIMIZE_GLYPH_IMAGE__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-max:hover,
+toolbarbutton.titlebar-button.titlebar-max:hover > image,
+toolbarbutton.titlebar-button.titlebar-max:hover > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-restore:hover,
+toolbarbutton.titlebar-button.titlebar-restore:hover > image,
+toolbarbutton.titlebar-button.titlebar-restore:hover > .toolbarbutton-icon {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_HOVER__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-max:active,
+toolbarbutton.titlebar-button.titlebar-max:active > image,
+toolbarbutton.titlebar-button.titlebar-max:active > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-restore:active,
+toolbarbutton.titlebar-button.titlebar-restore:active > image,
+toolbarbutton.titlebar-button.titlebar-restore:active > .toolbarbutton-icon {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_ACTIVE__ !important;
+}
+toolbarbutton.titlebar-button.titlebar-max:hover > image,
+toolbarbutton.titlebar-button.titlebar-max:hover > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-max:active > image,
+toolbarbutton.titlebar-button.titlebar-max:active > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-restore:hover > image,
+toolbarbutton.titlebar-button.titlebar-restore:hover > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-restore:active > image,
+toolbarbutton.titlebar-button.titlebar-restore:active > .toolbarbutton-icon {
+  background-image: __ZNO_MAXIMIZE_GLYPH_HOVER_IMAGE__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-min {
+  background-color: __ZNO_MINIMIZE_BACKGROUND__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-min > image,
+toolbarbutton.titlebar-button.titlebar-min > .toolbarbutton-icon {
+  background-image: __ZNO_MINIMIZE_GLYPH_IMAGE__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-min:hover,
+toolbarbutton.titlebar-button.titlebar-min:hover > image,
+toolbarbutton.titlebar-button.titlebar-min:hover > .toolbarbutton-icon {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_HOVER__ !important;
+}
+
+toolbarbutton.titlebar-button.titlebar-min:active,
+toolbarbutton.titlebar-button.titlebar-min:active > image,
+toolbarbutton.titlebar-button.titlebar-min:active > .toolbarbutton-icon {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_ACTIVE__ !important;
+}
+toolbarbutton.titlebar-button.titlebar-min:hover > image,
+toolbarbutton.titlebar-button.titlebar-min:hover > .toolbarbutton-icon,
+toolbarbutton.titlebar-button.titlebar-min:active > image,
+toolbarbutton.titlebar-button.titlebar-min:active > .toolbarbutton-icon {
+  background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__ !important;
+}
+
+/* client_maximize="edges" maximizes to the edges (square corners);
+ * "column" keeps the window corner radius on maximize. */
+#main-window[sizemode="maximized"] toolbarbutton.titlebar-button,
+#main-window[sizemode="maximized"] toolbarbutton.titlebar-button > image,
+#main-window[sizemode="maximized"] toolbarbutton.titlebar-button > .toolbarbutton-icon {
+  border-radius: __ZNO_MAXIMIZED_RADIUS__ !important;
+}
+

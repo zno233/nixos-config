@@ -1,0 +1,114 @@
+/* zno 用户模板：GTK4 形状与高度覆盖。
+ * 渲染到 ~/.config/gtk-4.0/zno-extras.css。
+ * 采用 Material 3 的形状比例：full（胶囊）、small 8、medium 12、large 16。
+ * 只设置形状/阴影，不设置颜色 —— 配色由 noctalia.css 的 @define-color 负责。
+ * 窗口按钮样式见 gtk4-buttons.css。 */
+
+/* 按钮：12px 圆角。
+ * M3 默认是 full（胶囊），但 Qt 的 border-radius 达到高度一半时会退化成直角，
+ * 为了让 GTK 与 Qt 观感一致，两边统一用 medium（12px）圆角。 */
+button:not(.close):not(.maximize):not(.minimize),
+headerbar button:not(.close):not(.maximize):not(.minimize):not(.text-button) {
+  border-radius: 12px;
+}
+
+/* extra-small：工具提示、角标 */
+tooltip,
+.badge,
+.numeric {
+  border-radius: 4px;
+}
+
+/* small：输入框、菜单项、标签页、分段控件 */
+entry,
+spinbutton,
+menuitem,
+popover menuitem,
+popover modelbutton,
+modelbutton,
+toggle-group,
+toggle-group > toggle,
+notebook > header tab,
+tabbar tab {
+  border-radius: 8px;
+}
+
+/* medium：菜单/浮层容器（与 Qt 的 QMenu、QTabWidget::pane 对齐） */
+popover > contents,
+popover.menu > contents,
+.popover.menu > contents {
+  border-radius: 12px;
+}
+
+/* medium：卡片、列表行、导航栏 */
+listview row,
+list row.row,
+list.navigation-sidebar row,
+listview row widget.activatable.card,
+list row widget.activatable.card,
+listview row .card,
+list row .card,
+box list {
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+/* large：对话框 / 模态窗口内容 */
+window.dialog,
+dialog,
+messagedialog,
+window.dialog > contents {
+  border-radius: 16px;
+}
+
+/* Material 3 elevation：菜单/浮层 2 级，对话框 3 级。
+ * 颜色无关，只用黑色透明度；libadwaita 原有的阴影会被这里的值覆盖。 */
+popover > contents,
+popover.menu > contents,
+.popover.menu > contents {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+}
+
+window.dialog,
+dialog,
+messagedialog {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    0 4px 8px 3px rgba(0, 0, 0, 0.15);
+}
+
+.card {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+}
+
+/* 进度条 / 滑块 / 等级条：full 形状，和 Qt 侧一致 */
+progressbar trough,
+levelbar trough {
+  border-radius: 9999px;
+}
+
+progressbar progress,
+levelbar block,
+scale trough,
+scale slider {
+  border-radius: 9999px;
+}
+
+/* 分隔条：不画边框，避免和圆角卡片冲突 */
+paned > separator {
+  background-color: transparent;
+}
+
+frame > border {
+  border-radius: 12px;
+}
+
+/* headerbar 中成组（.linked）的按钮：M3 要求独立按钮之间留 8dp，
+ * 主题默认把它们拼在一起（共享边框、间距 0）。 */
+headerbar .linked button + button {
+  margin-left: 8px;
+}

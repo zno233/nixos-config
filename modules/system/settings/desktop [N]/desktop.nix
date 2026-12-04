@@ -10,7 +10,6 @@
       fonts
       graphics
       sessionVariables
-      stylix
       systemd-oomd
       xdg
       zram

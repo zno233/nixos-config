@@ -1,0 +1,333 @@
+/* zno Material 3 样式表（Qt Widgets / qt6ct 全局 QSS）。
+ * 由 Noctalia 模板写出到 ~/.config/qt6ct/qss/zno-material.qss，
+ * 再由 qt6ct 的 [Interface] stylesheets 加载。
+ * 只覆盖形状、间距和状态层，颜色全部取自当前调色板。 */
+
+/* 按钮：M3 默认 full shape（胶囊），默认按钮用 primary 填充 */
+/* 与 GTK/libadwaita 一致：常态无边框、透明，悬停才出现状态层；
+ * 只保留 :default（主操作）的 primary 填充。 */
+QPushButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 12px;
+    padding: 6px 16px;
+}
+QPushButton:focus {
+    border: 1px solid #{{colors.primary.default.hex_stripped}};
+}
+QPushButton:hover {
+    background-color: #{{colors.surface_container_high.default.hex_stripped}};
+}
+QPushButton:pressed {
+    background-color: #{{colors.surface_container_highest.default.hex_stripped}};
+}
+QPushButton:disabled {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+}
+QPushButton:checked {
+    background-color: #{{colors.secondary_container.default.hex_stripped}};
+    border-color: transparent;
+    color: #{{colors.on_secondary_container.default.hex_stripped}};
+}
+QPushButton:default {
+    background-color: #{{colors.primary.default.hex_stripped}};
+    color: #{{colors.on_primary.default.hex_stripped}};
+}
+QPushButton:default:hover {
+    background-color: #{{colors.primary.default.hex_stripped}};
+}
+
+QToolButton {
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 4px 8px;
+}
+QToolButton:hover {
+    background-color: #{{colors.surface_container_high.default.hex_stripped}};
+}
+QToolButton:pressed {
+    background-color: #{{colors.surface_container_highest.default.hex_stripped}};
+}
+QToolButton:checked {
+    background-color: #{{colors.secondary_container.default.hex_stripped}};
+    color: #{{colors.on_secondary_container.default.hex_stripped}};
+}
+QToolButton:disabled {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+}
+
+/* 输入类控件：small shape，focus 用 primary 描边 */
+QLineEdit,
+QAbstractSpinBox,
+QComboBox,
+QDateEdit,
+QTimeEdit {
+    background-color: #{{colors.surface_container_low.default.hex_stripped}};
+    border: none;
+    border-radius: 8px;
+    padding: 4px 8px;
+    selection-background-color: #{{colors.primary.default.hex_stripped}};
+    selection-color: #{{colors.on_primary.default.hex_stripped}};
+}
+QLineEdit:focus,
+QAbstractSpinBox:focus,
+QComboBox:focus,
+QDateEdit:focus,
+QTimeEdit:focus {
+    border-color: #{{colors.primary.default.hex_stripped}};
+}
+QLineEdit:disabled,
+QAbstractSpinBox:disabled,
+QComboBox:disabled {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    background-color: #{{colors.surface_container.default.hex_stripped}};
+}
+
+/* 弹出列表 / 下拉候选 */
+QComboBox QAbstractItemView {
+    background-color: #{{colors.surface_container.default.hex_stripped}};
+    border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 8px;
+    padding: 4px;
+    selection-background-color: #{{colors.primary.default.hex_stripped}};
+    selection-color: #{{colors.on_primary.default.hex_stripped}};
+}
+
+/* 菜单：M3 medium shape，选中项用 primary 状态层 */
+QMenu {
+    background-color: #{{colors.surface_container.default.hex_stripped}};
+    border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 12px;
+    padding: 4px;
+}
+QMenu::item {
+    border-radius: 8px;
+    padding: 6px 16px;
+}
+QMenu::item:selected {
+    background-color: #{{colors.primary.default.hex_stripped}};
+    color: #{{colors.on_primary.default.hex_stripped}};
+}
+QMenu::separator {
+    height: 1px;
+    background: #{{colors.outline_variant.default.hex_stripped}};
+    margin: 4px 8px;
+}
+
+/* 标签页：选中项用 surface_container_high 表示层级 */
+QTabBar::tab {
+    background: transparent;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+QTabBar::tab:selected {
+    background-color: #{{colors.surface_container_high.default.hex_stripped}};
+    color: #{{colors.on_surface.default.hex_stripped}};
+}
+QTabBar::tab:hover:!selected {
+    background-color: #{{colors.surface_container.default.hex_stripped}};
+}
+
+/* 滚动条：细条 + 圆角把手 */
+QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 0;
+}
+QScrollBar::handle:vertical {
+    background: #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 4px;
+    min-height: 24px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #{{colors.outline.default.hex_stripped}};
+}
+QScrollBar:horizontal {
+    background: transparent;
+    height: 10px;
+    margin: 0;
+}
+QScrollBar::handle:horizontal {
+    background: #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 4px;
+    min-width: 24px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: #{{colors.outline.default.hex_stripped}};
+}
+QScrollBar::add-line,
+QScrollBar::sub-line {
+    width: 0;
+    height: 0;
+    background: transparent;
+    border: none;
+}
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: transparent;
+}
+
+/* 菜单栏 / 工具栏 / 状态栏：显式锁定前景和背景。
+ * 有些 Qt 应用（例如 qBittorrent 设了 Appearance\ColorScheme=Dark）会调用
+ * QStyleHints::setColorScheme()，让 Breeze 重新计算调色板，菜单栏文字会变成
+ * 深色（Breeze 的 drawMenuBarItemControl 用的是 QPalette::WindowText）。
+ * 这几条规则保证菜单栏对比度不依赖应用的调色板决策。 */
+QMenuBar {
+    background-color: #{{colors.surface.default.hex_stripped}};
+    color: #{{colors.on_surface.default.hex_stripped}};
+    border: none;
+    padding: 2px 4px;
+    spacing: 2px;
+}
+QMenuBar::item {
+    background: transparent;
+    color: #{{colors.on_surface.default.hex_stripped}};
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+QMenuBar::item:selected {
+    background-color: #{{colors.surface_container_high.default.hex_stripped}};
+    color: #{{colors.on_surface.default.hex_stripped}};
+}
+QMenuBar::item:pressed {
+    background-color: #{{colors.surface_container_highest.default.hex_stripped}};
+    color: #{{colors.on_surface.default.hex_stripped}};
+}
+QToolBar {
+    background-color: #{{colors.surface.default.hex_stripped}};
+    border: none;
+    spacing: 2px;
+}
+QStatusBar {
+    background-color: #{{colors.surface.default.hex_stripped}};
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+}
+
+/* 工具提示：extra-small shape */
+QToolTip {
+    background-color: #{{colors.surface_container_highest.default.hex_stripped}};
+    color: #{{colors.on_surface.default.hex_stripped}};
+    border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+/* ---- 补齐控件：与 GTK 侧同一套形状/字号层级 ---- */
+
+/* 标签页容器：small 圆角外框，与 GTK notebook/pane 对齐 */
+QTabWidget::pane {
+    border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 12px;
+    top: -1px;
+}
+QTabBar::tab:!selected {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+}
+QTabBar::tab:disabled {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+}
+
+/* 表头：Material 的 label medium（12px ≈ 9pt）、无边框 */
+QHeaderView::section {
+    background-color: #{{colors.surface.default.hex_stripped}};
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    border: none;
+    padding: 4px 8px;
+    font-size: 9pt;
+    font-weight: 500;
+}
+
+/* 分组框：medium 圆角 */
+QGroupBox {
+    border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
+    border-radius: 12px;
+    margin-top: 1.2em;
+    padding-top: 8px;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 12px;
+    padding: 0 4px;
+    color: #{{colors.on_surface.default.hex_stripped}};
+    font-weight: 500;
+}
+
+/* 进度条 / 滑块 / 等级条：full 形状 */
+QProgressBar {
+    background-color: #{{colors.surface_container_highest.default.hex_stripped}};
+    border: none;
+    border-radius: 4px;
+    max-height: 8px;
+    text-align: center;
+    color: #{{colors.on_surface.default.hex_stripped}};
+    font-size: 9pt;
+}
+QProgressBar::chunk {
+    background-color: #{{colors.primary.default.hex_stripped}};
+    border-radius: 3px;
+}
+QSlider::groove:horizontal {
+    background: #{{colors.surface_container_highest.default.hex_stripped}};
+    height: 4px;
+    border-radius: 2px;
+}
+QSlider::groove:vertical {
+    background: #{{colors.surface_container_highest.default.hex_stripped}};
+    width: 4px;
+    border-radius: 2px;
+}
+QSlider::handle:horizontal {
+    background: #{{colors.primary.default.hex_stripped}};
+    width: 16px;
+    height: 16px;
+    margin: -6px 0;
+    border-radius: 7px;
+}
+QSlider::handle:vertical {
+    background: #{{colors.primary.default.hex_stripped}};
+    width: 16px;
+    height: 16px;
+    margin: 0 -6px;
+    border-radius: 7px;
+}
+QSlider::sub-page:horizontal,
+QSlider::add-page:vertical {
+    background: #{{colors.primary.default.hex_stripped}};
+    border-radius: 2px;
+}
+
+/* 分隔条 / 滚动区域：不画边框，避免和圆角卡片冲突 */
+QSplitter::handle {
+    background: transparent;
+}
+QSplitter::handle:horizontal {
+    width: 6px;
+}
+QSplitter::handle:vertical {
+    height: 6px;
+}
+QScrollArea {
+    border: none;
+}
+
+/* 对话框统一用 surface 背景，避免 Breeze 的窗口色和卡片色不一致 */
+QDialog,
+QMessageBox,
+QFileDialog {
+    background-color: #{{colors.surface.default.hex_stripped}};
+}
+
+/* 字体层级补齐：Qt 的 qt6ct 只能设 general/fixed，这里补 title/label 级 */
+QMenuBar,
+QMenu,
+QTabBar {
+    font-weight: 500;
+}
+QStatusBar,
+QToolTip,
+QHeaderView::section {
+    font-size: 9pt;
+}
+QGroupBox::title {
+    font-size: 11pt;
+}

@@ -25,7 +25,7 @@ end = [
 ]
 margin_edge = 0.0
 margin_ends = 0.0
-padding = 6
+padding = 8
 radius = 0
 radius_bottom_left = 16
 radius_bottom_right = 16
@@ -39,14 +39,14 @@ thickness = 36
     id = "g1"
     members = [ "cpu", "temp", "ram" ]
     opacity = 0.40000000596046448
-    padding = 6.0
+    padding = 8.0
 
     [[bar.default.capsule_group]]
     fill = "surface_container"
     id = "g2"
     members = [ "media" ]
     opacity = 0.40000000596046448
-    padding = 6.0
+    padding = 8.0
 
 [battery]
 warning_threshold = 20
@@ -141,7 +141,7 @@ border_width = 1.0
 enabled = true
 icon_size = 40
 launcher_position = "start"
-margin_edge = 5
+margin_edge = 8
 pinned = [
     "nemo",
     "io.missioncenter.MissionCenter",
@@ -334,7 +334,7 @@ widget_order = [
 
         [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
         background_opacity = 0.0
-        image_path = "/home/zno/Pictures/头像/2026-04-18_09-25-08.webp"
+        image_path = "$XDG_CONFIG_HOME/Pictures/头像/2026-04-18_09-25-08.webp"
         opacity = 1.0
 
     [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
@@ -370,21 +370,21 @@ position = "top_right"
 position_vertical = "center_right"
 
 [plugin_settings."cleboost/ssh-launcher"]
-config_path = "/home/zno/.ssh/local"
+config_path = "$XDG_CONFIG_HOME/.ssh/local"
 terminal = ""
 
 [plugin_settings."nightwatch75/file-search"]
 search_folder = "~"
 
 [plugin_settings."noctalia/wallhaven"]
-download_dir = "/home/zno/Pictures/download/92462265"
+download_dir = "$XDG_CONFIG_HOME/Pictures/download/92462265"
 
 [plugin_settings."notoxus/media-island"]
 island_placement = "attached"
 
 [plugins]
 auto_update = "all"
-enabled = [ "notfinaldev/web-search", "cleboost/ssh-launcher", "srounce/systemd", "noctalia/umbriel-companion" ]
+enabled = [ "notfinaldev/web-search", "cleboost/ssh-launcher", "srounce/systemd", "noctalia/aohg-companion" ]
 
     [[plugins.source]]
     kind = "git"
@@ -395,7 +395,7 @@ enabled = [ "notfinaldev/web-search", "cleboost/ssh-launcher", "srounce/systemd"
     name = "community"
 
 [shell]
-avatar_path = "/home/zno/Pictures/头像/2026-04-18_09-25-08.webp"
+avatar_path = "$XDG_CONFIG_HOME/Pictures/头像/2026-04-18_09-25-08.webp"
 clipboard_history_max_entries = 500
 font_family = "Asuka Sans"
 polkit_agent = true
@@ -475,51 +475,141 @@ source = "community"
 wallpaper_scheme = "m3-tonal-spot"
 
     [theme.templates]
+    enable_builtin_templates = true
+    # gtk3/gtk4：生成 noctalia.css 并自动在 gtk.css 注入 @import
+    # btop/cava：生成配色主题，apply.sh 只在尚未指向 noctalia 时改配置
+    # qt 改用下方自定义 qtct_colors 模板（内置模板对比度不足）
+    builtin_ids = [ "gtk3", "gtk4", "btop", "cava" ]
     community_ids = [ "opencode" ]
 
-        [theme.templates.user.stylix]
-        input_path = "/home/zno/zno-config/modules/programs/de [nd]/noctalia/templates/stylix-base16.yaml.tmpl"
-        output_path = "/home/zno/zno-config/modules/programs/de [nd]/noctalia/generated/stylix-base16.yaml"
+        # zno 调色板（改写自 aohg-noctalia-themes，覆盖内置 Umbriel 模板的输出）
+        [theme.templates.user.zno_palette]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/zno-palette/zno.toml"
+        output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
+        index = 1
+
+        # GTK4/libadwaita 窗口按钮；gtk.css 由下方 gtk_imports 统一引入
+        [theme.templates.user.zno_gtk4]
+        input_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/gtk4-input.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-4.0/zno.css"
+        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" > /dev/null"
+        index = 2
+
+        # GTK4 圆角（列表、菜单、toggle-group、按钮等）
+        [theme.templates.user.zno_gtk4_extras]
+        input_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/gtk4-extras-input.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-4.0/zno-extras.css"
+        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" > /dev/null"
+        index = 2
+
+        # Firefox / Zen userChrome 窗口按钮；userChrome 的 @import 由 zen 模块声明
+        [theme.templates.user.zno_firefox_buttons]
+        input_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/firefox-buttons-input.css"
+        output_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/firefox-buttons.css"
+        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/firefox-input.sh\" > /dev/null"
+        post_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/firefox-apply.sh\""
+        index = 3
+
+        # fzf 主题：生成 shell 片段，由 zsh 启动时 source
+        [theme.templates.user.fzf_theme]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/fzf/fzf.sh.tmpl"
+        output_path = "$XDG_CONFIG_HOME/fzf/themes/noctalia.sh"
+        index = 4
+
+        # Yazi flavor（配色 + 语法高亮主题）
+        [theme.templates.user.yazi_flavor]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi/flavor.toml.tmpl"
+        output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/flavor.toml"
+        index = 4
+
+        # yazi 的 theme.toml 交给模板管理，不再写进 Nix
+        [theme.templates.user.yazi_theme]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi/theme.toml.tmpl"
+        output_path = "$XDG_CONFIG_HOME/yazi/theme.toml"
+        index = 4
+
+        [theme.templates.user.yazi_tmtheme]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi/tmtheme.xml.tmpl"
+        output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/tmtheme.xml"
+        index = 4
+
+        # Zen 浏览器配色（CSS 由 zen 模块的 userChrome/userContent @import 引入）
+        [theme.templates.user.zen_chrome]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/zen-browser/userChrome.css.tmpl"
+        output_path = "$XDG_CONFIG_HOME/zen/default/chrome/zen-colors.css"
+        index = 4
+
+        [theme.templates.user.zen_content]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/zen-browser/userContent.css.tmpl"
+        output_path = "$XDG_CONFIG_HOME/zen/default/chrome/zen-content-colors.css"
+        index = 4
+
+        # Qt5ct/Qt6ct 配色：按 Material 语义映射，修正内置模板的低对比度
+        [theme.templates.user.qtct_colors]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/qtct/qtct.conf.tmpl"
+        output_path = [
+            "$XDG_CONFIG_HOME/qt5ct/colors/noctalia.conf",
+            "$XDG_CONFIG_HOME/qt6ct/colors/noctalia.conf",
+        ]
+        index = 5
+
+        # Qt Widgets 的 Material 3 形状/间距/状态 QSS（qt6ct 全局注入）
+        [theme.templates.user.qtct_qss]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/qtct/zno-material.qss.tmpl"
+        output_path = "$XDG_CONFIG_HOME/qt6ct/qss/zno-material.qss"
+        index = 5
+
+        # 统一接管 gtk.css：GTK4 引入 noctalia + zno（按钮/圆角），
+        # GTK3 只引入 noctalia（zno 的按钮与 -gtk-icon-size 是 GTK4 专用）。
+        [theme.templates.user.gtk_imports]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/gtk-imports.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
+        index = 6
+
+        [theme.templates.user.gtk3_imports]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/gtk3-imports.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-3.0/gtk.css"
+        index = 6
 
 [wallpaper]
-directory = "/home/zno/Pictures/wallpapers/others"
+directory = "$XDG_CONFIG_HOME/Pictures/wallpapers/others"
 
     [wallpaper.default]
-    path = "/home/zno/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
 
     [wallpaper.last]
-    path = "/home/zno/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/zno/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/zno/Pictures/wallpapers/others/wallhaven-qr3175_3840x2160.png"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/wallhaven-qr3175_3840x2160.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-tonal-spot"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/zno/Pictures/wallpapers/others/wallpaper666.png"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/wallpaper666.png"
     theme_mode = "dark"
     wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     community_palette = "Everforest Material"
     palette_source = "community"
-    path = "/home/zno/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/anime-girls-cat-girl-white-rose-nature-kawaii-skirt.jpg"
     theme_mode = "dark"
 
     [[wallpaper.favorite]]
     community_palette = "Everforest Alt"
     palette_source = "community"
-    path = "/home/zno/Pictures/wallpapers/others/wallhaven-d8d91l.png"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/wallhaven-d8d91l.png"
     theme_mode = "auto"
 
     [[wallpaper.favorite]]
     palette_source = "wallpaper"
-    path = "/home/zno/Pictures/wallpapers/others/95733473_p0.png"
+    path = "$XDG_CONFIG_HOME/Pictures/wallpapers/others/95733473_p0.png"
     theme_mode = "auto"
     wallpaper_scheme = "m3-content"
 
@@ -535,7 +625,7 @@ capsule_opacity = 0.40000000000000002
 width = 100.0
 
 [widget.bar]
-type = "noctalia/umbriel-companion:bar"
+type = "noctalia/aohg-companion:bar"
 
 [widget.battery]
 show_label = false
@@ -564,7 +654,7 @@ show_label = false
 [widget.launcher]
 capsule = true
 capsule_opacity = 0.40000000000000002
-custom_image = "/home/zno/Pictures/nixos_logo_icon.svg"
+custom_image = "$XDG_CONFIG_HOME/Pictures/nixos_logo_icon.svg"
 scale = 1.1499999999999999
 
 [widget.media]
@@ -630,7 +720,7 @@ capsule_opacity = 0.40000000000000002
 show_condition = false
 
 [widget.workspaces]
-active_pill_size = 2.0
+active_pill_size = 3.0
 capsule = true
 capsule_opacity = 0.40000000000000002
 scale = 1.0

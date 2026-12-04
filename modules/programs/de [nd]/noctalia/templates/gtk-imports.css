@@ -1,0 +1,99 @@
+@import url("noctalia.css");
+@import url("zno.css");
+@import url("zno-extras.css");
+
+/* Material 3 字阶：让标题、正文、次要信息、等宽各自有层级。
+ * 正文 body medium（14px ≈ 11pt）由 gtk.font 提供，这里只声明相对关系。 */
+
+/* title medium（16px ≈ 12pt）：标题栏、窗口标题 */
+headerbar .title,
+.titlebar .title,
+headerbar windowtitle {
+  font-size: 12pt;
+  font-weight: 500;
+}
+
+/* title small（14px ≈ 11pt）：分组标题，与正文同字号但加粗 */
+.heading,
+.title-4 {
+  font-size: 11pt;
+  font-weight: 500;
+}
+
+/* label large（14px ≈ 11pt，weight 500）：按钮与菜单项 */
+button,
+menuitem,
+modelbutton {
+  font-weight: 500;
+}
+
+/* body small（12px ≈ 9pt）：副标题、说明文字、工具提示 */
+.subtitle,
+.dim-label,
+.caption,
+.caption-heading,
+tooltip {
+  font-size: 9pt;
+}
+
+/* label medium（12px ≈ 9pt）：标签页、菜单快捷键、状态栏 */
+notebook > header tab,
+menuitem accelerator,
+popover.menu accelerator,
+statusbar {
+  font-size: 9pt;
+}
+
+/* label small（11px ≈ 8pt）：角标等最小文字 */
+.badge,
+.numeric {
+  font-size: 8pt;
+}
+
+/* body large（16px ≈ 12pt）：搜索框输入 */
+entry.search {
+  font-size: 12pt;
+}
+
+/* Material 3 的 disabled 状态：标签 38% 不透明度 */
+button:disabled,
+entry:disabled,
+checkbutton:disabled,
+radiobutton:disabled,
+switch:disabled,
+menuitem:disabled {
+  opacity: 0.38;
+}
+
+/* 等宽文本略小于正文，避免行高显得松散 */
+.monospace,
+textview.monospace {
+  font-size: 10pt;
+}
+
+/* ---- 窗口控制按钮：GTK4 与 GTK3 用同一组纯色圆点 ----
+ * zno.css（由 gtk4-input.sh 生成）沿用了 Umbriel 的绘制逻辑：常态底板再叠
+ * 85% 透明度，混在标题栏底色上会变浅，和 GTK3 的纯色 titlebutton 对不上。
+ * 这里在本文件（导入 zno.css 之后）覆盖常态颜色；hover/active 仍保留
+ * zno.css 的提亮/压暗反馈。 */
+
+windowcontrols:not(.empty) > button.close > image {
+  background-color: #{{colors.terminal_normal_red.default.hex_stripped}};
+}
+
+windowcontrols:not(.empty) > button.maximize > image {
+  background-color: #{{colors.terminal_normal_yellow.default.hex_stripped}};
+}
+
+windowcontrols:not(.empty) > button.minimize > image {
+  background-color: #{{colors.terminal_normal_green.default.hex_stripped}};
+}
+
+/* niri 平铺时窗口不能最小化，libadwaita 会把 minimize 标成 :disabled。
+ * 注意它对禁用按钮用的是 filter: opacity(30%)（不是 opacity 属性），
+ * 所以只写 opacity: 1 无效，暗掉的绿色会一直叠在背景上。
+ * 这里把 filter 一起重置，三个圆点才能和 GTK3 的 titlebutton 一样保持满色。 */
+windowcontrols:not(.empty) > button:disabled {
+  filter: none;
+  opacity: 1;
+}

@@ -2,6 +2,8 @@
   flake.modules.homeManager.stylix =
     {
       pkgs,
+      config,
+      lib,
       ...
     }:
     let
@@ -94,7 +96,15 @@
         };
 
         # 桌面环境
-        gtk.enable = true;
+        gtk = {
+          enable = true;
+          # aohg-noctalia-themes 的 GTK4 窗口按钮/圆角，由 noctalia 模板渲染到
+          # ~/.config/gtk-4.0/aohg*.css；此处只负责在 gtk.css 里引入。
+          extraCss = ''
+            @import url("aohg.css");
+            @import url("aohg-extras.css");
+          '';
+        };
         qt = {
           enable = true;
           standardDialogs = "xdgdesktopportal";
@@ -129,8 +139,18 @@
         };
       };
 
-      qt.kvantum = {
-        enable = true;
+      # Qt：Kvantum 的主题在构建时生成，颜色无法跟随 Noctalia 实时切换。
+      # 改用 qtct + Fusion，直接读取 Noctalia 内置 qt 模板实时写出的
+      # colors/noctalia.conf。platformTheme 仍保持 qtct 以便 stylix 生成
+      # 图标/字体等 qtct 配置，运行时环境变量单独指向 qt6ct。
+      qt = {
+        style.name = lib.mkForce "Fusion";
+        qt5ctSettings.Appearance.color_scheme_path = "${config.home.homeDirectory}/.config/qt5ct/colors/noctalia.conf";
+        qt6ctSettings.Appearance.color_scheme_path = "${config.home.homeDirectory}/.config/qt6ct/colors/noctalia.conf";
       };
+
+      # qt6ct 的平台主题插件只服务 Qt6；Qt5 应用会回退到默认样式。
+      home.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
+      systemd.user.sessionVariables.QT_QPA_PLATFORMTHEME = lib.mkForce "qt6ct";
     };
 }

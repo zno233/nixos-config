@@ -13,6 +13,7 @@
         enableBashIntegration = true;
         enableZshIntegration = true;
         shellWrapperName = "yz";
+
         settings = {
           mgr = {
             show_hidden = true;

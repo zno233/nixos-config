@@ -26,7 +26,7 @@
       nemo # file manager
       # wm # window manager
       xdg-mimes # xdg config
-      stylix # theme
+      theme # theme
       zsh # shell
 
       ### using shell (only one active)

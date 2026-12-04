@@ -1,0 +1,101 @@
+/*
+ * zno 用户模板：GTK4/libadwaita 窗口按钮（Umbriel 风格）。
+ *
+ * 改写自 aohg-noctalia-themes，尺寸、间距、圆角、symbol 大小和显隐跟随
+ * Umbriel 的 [appearance.title_bar]；symbol 按 Umbriel 源码
+ * （src/scene/title_bar_icon.cpp）的几何路径生成 SVG，颜色取 Umbriel 的
+ * [colors.title_bar] 调色。
+ * 其他样式（hover、菜单、列表等）见 gtk4-extras.css。
+ */
+
+windowcontrols:not(.empty) {
+  border-spacing: __ZNO_BUTTON_GAP__px;
+  margin: 0 9px;
+}
+
+windowcontrols:not(.empty) > button {
+  min-width: __ZNO_BUTTON_SIZE__px;
+  min-height: __ZNO_BUTTON_SIZE__px;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/* 自带的 1px 图标只占位，圆点背景和 symbol 都画在 image 上。 */
+windowcontrols:not(.empty) > button > image {
+  -gtk-icon-size: 0px;
+  min-width: __ZNO_BUTTON_SIZE__px;
+  min-height: __ZNO_BUTTON_SIZE__px;
+  padding: 0;
+  border-radius: __ZNO_BUTTON_RADIUS__;
+  color: transparent;
+  background-color: transparent;
+  background-size: __ZNO_BUTTON_SIZE__px __ZNO_BUTTON_SIZE__px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+windowcontrols:not(.empty) > button.close > image {
+  background-color: __ZNO_CLOSE_BACKGROUND__;
+  background-image: __ZNO_CLOSE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND__;
+  background-image: __ZNO_MINIMIZE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.close:hover > image {
+  background-color: __ZNO_CLOSE_BACKGROUND_HOVER__;
+  background-image: __ZNO_CLOSE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.close:active > image {
+  background-color: __ZNO_CLOSE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_CLOSE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize:hover > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_HOVER__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize:active > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize:hover > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_HOVER__;
+  background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize:active > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button:disabled {
+  opacity: 0.35;
+}
+
+/* client_maximize="edges" 时最大化是 maximize-to-edges，用方角；
+ * "column" 是普通最大化，保留窗口圆角。 */
+window.csd.maximized windowcontrols > button > image {
+  border-radius: __ZNO_MAXIMIZED_RADIUS__;
+}
+
+/* 窗口按钮按下时不要轮廓。 */
+windowcontrols > button:active,
+windowcontrols > button:checked {
+  outline: none;
+}
+
