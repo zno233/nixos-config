@@ -470,7 +470,6 @@ telemetry_enabled = false
 builtin = "Kanagawa"
 community_palette = "Everforest Material"
 custom_palette = "anime-girls-cat-girl-white-rose-nature-kawaii-skirt-ts"
-mode = "dark"
 source = "community"
 wallpaper_scheme = "m3-tonal-spot"
 
@@ -492,14 +491,14 @@ wallpaper_scheme = "m3-tonal-spot"
         [theme.templates.user.zno_gtk4]
         input_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/gtk4-input.css"
         output_path = "$XDG_CONFIG_HOME/gtk-4.0/zno.css"
-        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" > /dev/null"
+        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" {{ mode }} > /dev/null"
         index = 2
 
         # GTK4 圆角（列表、菜单、toggle-group、按钮等）
         [theme.templates.user.zno_gtk4_extras]
         input_path = "$XDG_CACHE_HOME/noctalia/zno-gtk/gtk4-extras-input.css"
         output_path = "$XDG_CONFIG_HOME/gtk-4.0/zno-extras.css"
-        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" > /dev/null"
+        pre_hook = "bash \"$HOME/.config/noctalia/templates/zno-gtk/gtk4-input.sh\" {{ mode }} > /dev/null"
         index = 2
 
         # Firefox / Zen userChrome 窗口按钮；userChrome 的 @import 由 zen 模块声明

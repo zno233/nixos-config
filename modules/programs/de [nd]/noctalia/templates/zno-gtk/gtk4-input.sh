@@ -305,4 +305,47 @@ if [ -f "$extras_template" ]; then
 		"$extras_template" >"$(dirname "$input_file")/gtk4-extras-input.css"
 fi
 
+# 让 GTK 跟随 Noctalia 的明暗模式。
+# 系统里没有 gsettings/dconf（Noctalia 内置的 sync_gtk_theme 会静默失败），
+# 而 home-manager 生成的 settings.ini 又把深色写死，所以这里直接改 settings.ini。
+# 由 pre_hook 传入 {{ mode }}；两个模板都会调用本脚本，函数本身是幂等的。
+sync_gtk_mode() {
+	local mode="$1" theme scheme prefer
+	case "$mode" in
+	light)
+		theme=adw-gtk3
+		scheme=light
+		prefer=false
+		;;
+	dark)
+		theme=adw-gtk3-dark
+		scheme=dark
+		prefer=true
+		;;
+	*) return 0 ;;
+	esac
+
+	set_ini_key() {
+		local file="$1" key="$2" value="$3"
+		[ -f "$file" ] || return 0
+		if grep -q "^${key}=" "$file"; then
+			sed -i "s|^${key}=.*|${key}=${value}|" "$file"
+		else
+			printf '%s=%s\n' "$key" "$value" >>"$file"
+		fi
+	}
+
+	set_ini_key "$config_home/gtk-3.0/settings.ini" gtk-theme-name "$theme"
+	set_ini_key "$config_home/gtk-3.0/settings.ini" gtk-application-prefer-dark-theme "$prefer"
+	set_ini_key "$config_home/gtk-4.0/settings.ini" gtk-interface-color-scheme "$scheme"
+	set_ini_key "$config_home/gtk-4.0/settings.ini" gtk-application-prefer-dark-theme "$prefer"
+	if [ -f "$HOME/.gtkrc-2.0" ]; then
+		sed -i "s|^\(gtk-theme-name\)[[:space:]]*=.*|\1 = \"$theme\"|" "$HOME/.gtkrc-2.0"
+	fi
+}
+
+if [ "$#" -ge 1 ]; then
+	sync_gtk_mode "$1"
+fi
+
 printf '%s\n' "$input_file"

@@ -24,8 +24,10 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #{{colors.surface_container_highest.default.hex_stripped}};
 }
+/* 禁用态用 38% 正文色，而不是 on_surface_variant：后者在浅色下与正常
+ * 文字几乎同色，禁用项看不出区别。 */
 QPushButton:disabled {
-    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
 }
 QPushButton:checked {
     background-color: #{{colors.secondary_container.default.hex_stripped}};
@@ -57,7 +59,7 @@ QToolButton:checked {
     color: #{{colors.on_secondary_container.default.hex_stripped}};
 }
 QToolButton:disabled {
-    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
 }
 
 /* 输入类控件：small shape，focus 用 primary 描边 */
@@ -85,7 +87,7 @@ QTimeEdit:focus {
 QLineEdit:disabled,
 QAbstractSpinBox:disabled,
 QComboBox:disabled {
-    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
     background-color: #{{colors.surface_container.default.hex_stripped}};
 }
 
@@ -122,7 +124,7 @@ QMenu::item:selected {
     color: #{{colors.on_primary.default.hex_stripped}};
 }
 QMenu::item:disabled {
-    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
 }
 QMenu::separator {
     height: 1px;
@@ -240,7 +242,7 @@ QTabBar::tab:!selected {
     color: #{{colors.on_surface_variant.default.hex_stripped}};
 }
 QTabBar::tab:disabled {
-    color: #{{colors.on_surface_variant.default.hex_stripped}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
 }
 
 /* 表头：Material 的 label medium（12px ≈ 9pt）、无边框 */

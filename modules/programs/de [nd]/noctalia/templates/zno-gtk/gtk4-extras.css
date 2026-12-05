@@ -67,27 +67,28 @@ window.dialog > contents {
 }
 
 /* Material 3 elevation：菜单/浮层 2 级，对话框 3 级。
- * 颜色无关，只用黑色透明度；libadwaita 原有的阴影会被这里的值覆盖。 */
+ * 阴影取调色板的 shadow 角色而不是写死黑色：深色下是近黑，浅色下是
+ * 柔和的灰绿，避免浅色主题里 30% 纯黑阴影显得过重。 */
 popover > contents,
 popover.menu > contents,
 .popover.menu > contents {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+    0 1px 2px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 2px 6px 2px {{colors.shadow.default.rgba | set_alpha 0.14}};
 }
 
 window.dialog,
 dialog,
 messagedialog {
   box-shadow:
-    0 1px 3px rgba(0, 0, 0, 0.3),
-    0 4px 8px 3px rgba(0, 0, 0, 0.15);
+    0 1px 3px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 4px 8px 3px {{colors.shadow.default.rgba | set_alpha 0.14}};
 }
 
 .card {
   box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 1px 3px 1px rgba(0, 0, 0, 0.15);
+    0 1px 2px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 1px 3px 1px {{colors.shadow.default.rgba | set_alpha 0.14}};
 }
 
 /* 进度条 / 滑块 / 等级条：full 形状，和 Qt 侧一致 */
