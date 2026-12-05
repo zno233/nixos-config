@@ -33,10 +33,15 @@ tabbar tab {
   border-radius: 8px;
 }
 
-/* medium：菜单/浮层容器（与 Qt 的 QMenu、QTabWidget::pane 对齐） */
+/* medium：菜单/浮层容器（与 Qt 的 QMenu、QTabWidget::pane 对齐）
+ * 去掉主题在 contents 上画的 1px 边框（GTK 自带 Adwaita 会保留这条），
+ * 并把 background-clip 从 padding-box 改回 border-box：否则圆角处填充
+ * 会被裁在边框内侧，和描边之间露出一条缝。 */
 popover > contents,
 popover.menu > contents,
 .popover.menu > contents {
+  border: none;
+  background-clip: border-box;
   border-radius: 12px;
 }
 
@@ -107,8 +112,30 @@ frame > border {
   border-radius: 12px;
 }
 
-/* headerbar 中成组（.linked）的按钮：M3 要求独立按钮之间留 8dp，
- * 主题默认把它们拼在一起（共享边框、间距 0）。 */
-headerbar .linked button + button {
+/* 拆分 .linked 组：M3 要求独立按钮之间留 8dp，libadwaita 却用较高特异性
+ * 的规则把相邻子项拼成一组（后一项 margin-left:-1px，相邻内侧圆角置 0）。
+ * 普通选择器压不过它，所以这里按同样的选择器形状覆盖：恢复每颗按钮的
+ * 完整 12px 圆角，并补回 8dp 间距。button / menubutton / dropdown /
+ * combobox 四种相邻子项都要处理，否则只拆开一半。 */
+.linked:not(.vertical) > button:dir(ltr):not(:first-child),
+.linked:not(.vertical) > button:dir(rtl):not(:last-child),
+.linked:not(.vertical) > menubutton:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > menubutton:dir(rtl):not(:last-child) > button,
+.linked:not(.vertical) > dropdown:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > dropdown:dir(rtl):not(:last-child) > button,
+.linked:not(.vertical) > combobox:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > combobox:dir(rtl):not(:last-child) > button {
+  border-radius: 12px;
   margin-left: 8px;
+}
+
+.linked:not(.vertical) > button:dir(ltr):not(:last-child),
+.linked:not(.vertical) > button:dir(rtl):not(:first-child),
+.linked:not(.vertical) > menubutton:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > menubutton:dir(rtl):not(:first-child) > button,
+.linked:not(.vertical) > dropdown:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > dropdown:dir(rtl):not(:first-child) > button,
+.linked:not(.vertical) > combobox:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > combobox:dir(rtl):not(:first-child) > button {
+  border-radius: 12px;
 }

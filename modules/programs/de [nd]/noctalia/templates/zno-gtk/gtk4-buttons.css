@@ -83,9 +83,8 @@ windowcontrols:not(.empty) > button.minimize:active > image {
   background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__;
 }
 
-windowcontrols:not(.empty) > button:disabled {
-  opacity: 0.35;
-}
+/* 禁用态（niri 平铺时 minimize 会被标记为 disabled）保持满色：
+ * 这里不降透明度，由 gtk-imports.css 的 windowcontrols:disabled 规则统一处理。 */
 
 /* client_maximize="edges" 时最大化是 maximize-to-edges，用方角；
  * "column" 是普通最大化，保留窗口圆角。 */

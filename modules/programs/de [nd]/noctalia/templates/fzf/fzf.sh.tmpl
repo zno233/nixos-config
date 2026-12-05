@@ -1,19 +1,33 @@
+# fzf 配色：按 Material 3 的语义映射到 fzf 的各个角色。
+# 背景用 surface / surface_container，强调色只用 primary / secondary / tertiary，
+# 描边统一 outline_variant —— 不再拿终端「选区色」当边框（会比背景更红、更跳）。
+# 角色名参考 fzf 0.75 的 --color 列表，旧版本会忽略不认识的项。
 fzf_theme_opts="\
---color=bg+:{{colors.surface_variant.default.hex}}
 --color=bg:{{colors.surface.default.hex}}
---color=spinner:{{colors.terminal_cursor.default.hex}}
---color=hl:{{colors.error.default.hex}}
---color=fg:{{colors.terminal_foreground.default.hex}}
---color=header:{{colors.error.default.hex}}
---color=info:{{colors.primary.default.hex}}
---color=pointer:{{colors.terminal_cursor.default.hex}}
---color=marker:{{colors.on_surface_variant.default.hex}}
+--color=bg+:{{colors.surface_container_high.default.hex}}
+--color=fg:{{colors.on_surface_variant.default.hex}}
 --color=fg+:{{colors.on_surface.default.hex}}
---color=prompt:{{colors.primary.default.hex}}
+--color=hl:{{colors.error.default.hex}}
 --color=hl+:{{colors.error.default.hex}}
---color=selected-bg:{{colors.terminal_normal_black.default.hex}}
---color=border:{{colors.terminal_selection_bg.default.hex}}
---color=label:{{colors.on_surface.default.hex}}"
+--color=header:{{colors.secondary.default.hex}}
+--color=footer:{{colors.on_surface_variant.default.hex}}
+--color=info:{{colors.primary.default.hex}}
+--color=query:{{colors.on_surface.default.hex}}
+--color=prompt:{{colors.primary.default.hex}}
+--color=pointer:{{colors.primary.default.hex}}
+--color=marker:{{colors.secondary.default.hex}}
+--color=spinner:{{colors.tertiary.default.hex}}
+--color=selected-bg:{{colors.surface_container_high.default.hex}}
+--color=selected-fg:{{colors.on_surface.default.hex}}
+--color=border:{{colors.outline_variant.default.hex}}
+--color=label:{{colors.on_surface_variant.default.hex}}
+--color=separator:{{colors.outline_variant.default.hex}}
+--color=scrollbar:{{colors.outline.default.hex}}
+--color=gap-line:{{colors.outline_variant.default.hex}}
+--color=gutter:{{colors.surface_container.default.hex}}
+--color=preview-bg:{{colors.surface_container_low.default.hex}}
+--color=preview-fg:{{colors.on_surface_variant.default.hex}}\
+"
 
 export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS
 }$fzf_theme_opts"

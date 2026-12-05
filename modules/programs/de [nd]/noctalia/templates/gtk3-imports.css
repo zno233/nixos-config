@@ -3,15 +3,22 @@
 /* Material 3 字阶（GTK3 版本）：基础字号由 gtk.font 提供。 */
 
 /* title medium（16px ≈ 12pt）：标题栏 */
-headerbar .title {
+headerbar .title,
+.titlebar .title {
   font-size: 12pt;
-  font-weight: bold;
+  font-weight: 500;
 }
 
 /* title small（14px ≈ 11pt）：分组标题 */
 .heading {
   font-size: 11pt;
-  font-weight: bold;
+  font-weight: 500;
+}
+
+/* label large（14px ≈ 11pt，weight 500）：按钮与菜单项 */
+button,
+menuitem {
+  font-weight: 500;
 }
 
 /* body small（12px ≈ 9pt）：说明文字、工具提示 */
@@ -22,10 +29,20 @@ tooltip {
 }
 
 /* label medium（12px ≈ 9pt）：标签页、菜单快捷键、状态栏 */
-notebook tab,
+notebook > header tab,
 menuitem accelerator,
 statusbar {
   font-size: 9pt;
+}
+
+notebook > header tab {
+  font-weight: 500;
+}
+
+/* label small（11px ≈ 8pt）：角标等最小文字 */
+.badge,
+.numeric {
+  font-size: 8pt;
 }
 
 /* body large（16px ≈ 12pt）：搜索框 */
@@ -37,6 +54,17 @@ entry.search {
 .monospace,
 textview.monospace {
   font-size: 10pt;
+}
+
+/* Material 3 的 disabled 状态：标签 38% 不透明度（与 GTK4 模板一致）。
+ * 窗口控制按钮在文件末尾单独恢复为满色。 */
+button:disabled,
+entry:disabled,
+checkbutton:disabled,
+radiobutton:disabled,
+switch:disabled,
+menuitem:disabled {
+  opacity: 0.38;
 }
 
 /* ---- 形状：与 GTK4 / Qt 使用同一套 Material 3 比例 ----
@@ -92,10 +120,19 @@ popover.background > contents {
 }
 
 /* 弹出菜单（GtkMenu）。
- * GTK3 的菜单窗口本身是方角、主题描边半径又和菜单内容不一致，
- * 圆角处会露出一圈底色，看着像「填充和边框错位、有缝」。
- * 这里让外层窗口透明且不画阴影，由 menu 自己画描边和圆角，
- * 形状与颜色就完全由本模板控制。 */
+ * adw-gtk3 在 popup 窗口的 decoration 上画 9px 圆角 + 1px 描边，menu 自己
+ * 又带 4px margin 和一层描边，两层框错位，圆角之间就会露出一条缝。
+ * 这里只让一个节点负责外观：decoration 只保留投影并跟随 12px 圆角，
+ * menu 用 margin:0 占满整个 popup，底色 / 描边 / 圆角全部由它画。 */
+.popup decoration,
+.csd.popup decoration,
+.background.csd.popup decoration {
+  border-radius: 12px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 2px 6px 2px rgba(0, 0, 0, 0.15);
+}
+
 .background.csd.popup,
 .background.popup {
   background-color: transparent;
@@ -104,7 +141,9 @@ popover.background > contents {
 }
 
 menu,
-.menu {
+.menu,
+.context-menu {
+  margin: 0;
   background-color: #{{colors.surface_container.default.hex_stripped}};
   border: 1px solid #{{colors.outline_variant.default.hex_stripped}};
   border-radius: 12px;
@@ -164,7 +203,7 @@ headerbar button.titlebutton.minimize,
  * 之外的一串 .linked 按钮；用 `> * + *` 同时覆盖 entry + button。 */
 
 .linked:not(.vertical) > * + * {
-  margin-left: 6px;
+  margin-left: 8px;
 }
 
 .linked button,

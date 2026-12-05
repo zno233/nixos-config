@@ -5,15 +5,18 @@
 
 /* 按钮：M3 默认 full shape（胶囊），默认按钮用 primary 填充 */
 /* 与 GTK/libadwaita 一致：常态无边框、透明，悬停才出现状态层；
- * 只保留 :default（主操作）的 primary 填充。 */
+ * 只保留 :default（主操作）的 primary 填充。
+ * 常态保留 1px 透明边框，聚焦时只改颜色 —— 否则 focus 时新增的边框
+ * 会把内容挤动 1px（Qt 的 border 计入盒模型）。 */
 QPushButton {
     background-color: transparent;
-    border: none;
+    border: 1px solid transparent;
     border-radius: 12px;
-    padding: 6px 16px;
+    padding: 5px 15px;
+    font-weight: 500;
 }
 QPushButton:focus {
-    border: 1px solid #{{colors.primary.default.hex_stripped}};
+    border-color: #{{colors.primary.default.hex_stripped}};
 }
 QPushButton:hover {
     background-color: #{{colors.surface_container_high.default.hex_stripped}};
@@ -38,6 +41,7 @@ QPushButton:default:hover {
 }
 
 QToolButton {
+    background-color: transparent;
     border: 1px solid transparent;
     border-radius: 12px;
     padding: 4px 8px;
@@ -57,15 +61,17 @@ QToolButton:disabled {
 }
 
 /* 输入类控件：small shape，focus 用 primary 描边 */
+/* 同样保留 1px 透明边框：原来的 `border: none` + 只改 border-color 的
+ * focus 规则是无效的（宽度为 0 时颜色不显示，输入框聚焦没有任何反馈）。 */
 QLineEdit,
 QAbstractSpinBox,
 QComboBox,
 QDateEdit,
 QTimeEdit {
     background-color: #{{colors.surface_container_low.default.hex_stripped}};
-    border: none;
+    border: 1px solid transparent;
     border-radius: 8px;
-    padding: 4px 8px;
+    padding: 3px 7px;
     selection-background-color: #{{colors.primary.default.hex_stripped}};
     selection-color: #{{colors.on_primary.default.hex_stripped}};
 }
@@ -93,6 +99,13 @@ QComboBox QAbstractItemView {
     selection-color: #{{colors.on_primary.default.hex_stripped}};
 }
 
+/* 下拉按钮区：去掉 Breeze 画的凸起方块，让整块输入区保持同一底色 */
+QComboBox::drop-down {
+    background: transparent;
+    border: none;
+    width: 20px;
+}
+
 /* 菜单：M3 medium shape，选中项用 primary 状态层 */
 QMenu {
     background-color: #{{colors.surface_container.default.hex_stripped}};
@@ -107,6 +120,9 @@ QMenu::item {
 QMenu::item:selected {
     background-color: #{{colors.primary.default.hex_stripped}};
     color: #{{colors.on_primary.default.hex_stripped}};
+}
+QMenu::item:disabled {
+    color: #{{colors.on_surface_variant.default.hex_stripped}};
 }
 QMenu::separator {
     height: 1px;
@@ -136,7 +152,7 @@ QScrollBar:vertical {
 }
 QScrollBar::handle:vertical {
     background: #{{colors.outline_variant.default.hex_stripped}};
-    border-radius: 4px;
+    border-radius: 5px;
     min-height: 24px;
 }
 QScrollBar::handle:vertical:hover {
@@ -149,7 +165,7 @@ QScrollBar:horizontal {
 }
 QScrollBar::handle:horizontal {
     background: #{{colors.outline_variant.default.hex_stripped}};
-    border-radius: 4px;
+    border-radius: 5px;
     min-width: 24px;
 }
 QScrollBar::handle:horizontal:hover {
@@ -264,7 +280,7 @@ QProgressBar {
 }
 QProgressBar::chunk {
     background-color: #{{colors.primary.default.hex_stripped}};
-    border-radius: 3px;
+    border-radius: 4px;
 }
 QSlider::groove:horizontal {
     background: #{{colors.surface_container_highest.default.hex_stripped}};
@@ -281,14 +297,14 @@ QSlider::handle:horizontal {
     width: 16px;
     height: 16px;
     margin: -6px 0;
-    border-radius: 7px;
+    border-radius: 8px;
 }
 QSlider::handle:vertical {
     background: #{{colors.primary.default.hex_stripped}};
     width: 16px;
     height: 16px;
     margin: 0 -6px;
-    border-radius: 7px;
+    border-radius: 8px;
 }
 QSlider::sub-page:horizontal,
 QSlider::add-page:vertical {

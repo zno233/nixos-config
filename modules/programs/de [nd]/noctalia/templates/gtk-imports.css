@@ -38,10 +38,16 @@ tooltip {
 
 /* label medium（12px ≈ 9pt）：标签页、菜单快捷键、状态栏 */
 notebook > header tab,
+tabbar tab,
 menuitem accelerator,
 popover.menu accelerator,
 statusbar {
   font-size: 9pt;
+}
+
+notebook > header tab,
+tabbar tab {
+  font-weight: 500;
 }
 
 /* label small（11px ≈ 8pt）：角标等最小文字 */
