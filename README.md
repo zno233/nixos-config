@@ -1,3 +1,7 @@
+# zno-config
+
+Personal NixOS / nix-darwin + home-manager configuration, built with [flake-parts](https://flake.parts/) and the dendritic pattern ([import-tree](https://github.com/vic/import-tree) + [flake-file](https://github.com/vic/flake-file)).
+
 ## Overview
 
 ### Noctalia-shell
@@ -28,23 +32,32 @@
 | --- | :--- |
 | **Kernel** | [nix-cachyos-kernel][nix-cachyos-kernel] |
 | **Window Manager** | [niri][niri] |
+| **Login Manager / Greeter** | [noctalia-greeter][noctalia-shell] |
 | **Shell** | [zsh][zsh] + [starship][starship] |
 | **Terminal** | [kitty][kitty] + [ghostty][ghostty] |
 | **Bar / Shell** | [noctalia-shell][noctalia-shell] |
 | **Input Method** | [fcitx5][fcitx5] + [rime_wanxiang][rime_wanxiang] |
-| **Text Editor** | [zed][zed] + [lazyvim-nix][lazyvim-nix] + [helix][helix] |
-| **IDE / Code** | [zed][zed] + [vscode-fhs][VSCode] |
+| **Text Editor** | [winc][winc] + [helix][helix] + [lazyvim-nix][lazyvim-nix] |
+| **IDE / Code** | [vscode-fhs][VSCode] + [zed][zed]  |
+| **AI Coding Agents** | [claude-code][claude-code] + [opencode][opencode] , all wrapped by [agent-sandbox][agent-sandbox] |
 | **System Monitor** | [btop][btop] + [mission-center][mission-center] |
 | **File Manager** | [nemo][nemo] |
+| **Image / Photo** | [photocraft][photocraft] + [imv][imv] |
 | **Fonts** | [Asuka Fonts][Asuka Fonts] + [LXGW WenKai][LXGW WenKai] |
-| **Gtk & Qt Theme** | [stylix][stylix] |
+| **Gtk & Qt Theme** | Noctalia-generated templates |
 | **Cursor** | [Bibata-Modern-Ice][Bibata-Modern-Ice] |
 | **Icons** | [Papirus-Dark][Papirus-Dark] |
 | **Browser** | [brave][brave] + [zen-browser][zen-browser] |
 | **Media Player** | [mpv][mpv] + [vlc][vlc] |
-| **Music Player** | [fooyin][fooyin] + [rox][rox] + [splayer-next][splayer-next] + [sonora][sonora] |
-| **Note Taking** | [obsidian][obsidian] |
-| **Screen Recording** | [OBS Studio][OBS] |
+| **Music Player** | [rox][rox] + [fooyin][fooyin] + [splayer-next][splayer-next] |
+| **E-book** | [Calibre][calibre] + [Readest][readest] + [Venera-next][venera-next] |
+| **Note Taking** | [obsidian][obsidian]  |
+### Nix Infrastructure
+
+- **Determinate Nix** on both NixOS and Darwin; its module owns `nix.package`, so the config never sets one directly.
+- **agenix** secrets, with the home-manager module enabled for user-level secrets.
+- **nixpak** bubblewrap sandboxes for QQ and WeChat; **agent-sandbox** wraps AI agents with explicit `rwDirs` / `roFiles` and env allow-lists.
+- **Noctalia** drives the color scheme at runtime: GTK/Qt, fzf, yazi and Zen Browser are generated from its templates instead of build-time Stylix colors; the greeter follows its synced dark scheme.
 
 ---
 
@@ -75,10 +88,10 @@ flowchart TD
     H -->|"home-manager"| E
     
     K["hosts/*/configuration.nix"] -->|"imports"| L["system-types"]
-    L --> L1["1-system-minimal"]
-    L1 --> L2["2-system-default"]
-    L2 --> L3["3-system-cli"]
-    L3 --> L4["4-system-desktop"]
+    L --> L1["1 - system-minimal"]
+    L1 --> L2["2 - system-default"]
+    L2 --> L3["3 - system-cli"]
+    L3 --> L4["4 - system-desktop"]
     
     L4 -->|"imports"| M["service-desktop + settings-desktop + programs"]
 ```
@@ -89,12 +102,12 @@ Bracket suffixes in directory names are literal and describe the feature's usage
 
 | Tag | Meaning | Used by |
 | --- | --- | --- |
-| `[N]` | NixOS only | `hosts/linux-laptop`, `services/desktop`, `services/fs`, `settings/base`, `bluetooth`, `firmware`, `systemd-boot` |
-| `[D]` | Darwin/macOS only | `nix/tools/determinate`, `nix/tools/homebrew` |
-| `[ND]` | NixOS + Darwin | `services/ssh`, `nix/tools/home-manager` |
+| `[N]` | NixOS only | `hosts/linux-laptop`, `services/desktop`, `services/fs`, `services/printing`, `settings/base`, `settings/desktop`, `bluetooth`, `firmware`, `systemd-boot`, `nix/tools/impermanence`, `nix/tools/nixpak` |
+| `[D]` | Darwin/macOS only | `nix/tools/homebrew` |
+| `[ND]` | NixOS + Darwin | `nix/tools/determinate`, `nix/tools/home-manager`, `services/ssh` |
 | `[nd]` | home-manager only (lowercase) | all `programs/<category>` dirs |
 | `[NDn]` | NixOS + Darwin + home-manager | `users/zno`, `factory/user`, `programs/tools/cli-tools` |
-| `[NDnd]` | all contexts | `nix/tools/secrets`, `systemConstants`, `system-types/*` |
+| `[NDnd]` | all contexts | `nix/tools/secrets`, `settings/systemConstants`, `system-types/*` |
 | `[]` | flake-parts meta wiring (no aspects) | `nix/flake-parts []` |
 | *(no tag)* | grouping dir only, not a feature | `hosts/`, `users/`, `programs/`, `services/`, `system/`, `nix/`, `virt/` |
 
@@ -108,13 +121,13 @@ Tags reflect *usage contexts*, not necessarily the registration class: e.g. `sys
 
 ### System Types
 System builds compose layers via `modules/system/system-types/`:
-1. **`1-system-minimal`** — base nixpkgs config, overlays (NUR, `nix-packages`, custom pkgs, lix package set), substituters, stateVersion
-2. **`2-system-default`** — imports system-minimal + home-manager + secrets + systemConstants (+ determinate + homebrew on darwin)
+1. **`1-system-minimal`** — base nixpkgs config, overlays (NUR, `nix-packages`, local `pkgs/`), substituters (CERN mirror, nix-community, Determinate, lantian, numtide), `allowUnfree`, stateVersion
+2. **`2-system-default`** — imports system-minimal + determinate + home-manager + secrets + systemConstants (+ homebrew on darwin)
 3. **`3-system-cli`** — imports system-default + system-base + ssh + cli-tools + virt (nixos); system-default + ssh + cli-tools (darwin); system-default (home-manager)
 4. **`4-system-desktop`** — imports system-cli + service-desktop + settings-desktop + programs (nixos); system-cli (darwin); system-cli + programs (home-manager)
 
 ### Flake Wiring (Dendritic Pattern)
-- `flake.nix` uses `import-tree ./modules` to auto-discover and import all modules
+- `flake.nix` is generated by **flake-file** and uses `import-tree ./modules` to auto-discover all modules; inputs are declared next to their module via `flake-file.inputs`
 - `modules/nix/flake-parts []/dendritic-tools.nix` — imports flake-parts + flake-file + import-tree; defines all systems
 - `modules/nix/flake-parts []/lib.nix` — defines `flake.lib` helpers: `mkNixos`, `mkDarwin`, `mkHomeManager`
 - Each host adds a `flake-parts.nix` that calls `mkNixos` or `mkDarwin`
@@ -136,10 +149,15 @@ nix run .#write-flake
 
 # Flake evaluation
 nix flake show
+nix flake check --no-build
 nix eval .#nixosConfigurations.linux-laptop.config.system.build.toplevel.name
+
+# Dry-run
+nixos-rebuild dry-run --flake .#linux-laptop
 
 # Update inputs
 nix flake update
+nix flake update nixpkgs
 ```
 
 ## Credits
@@ -163,31 +181,36 @@ Other dotfiles that I ~~copied~~ learned from:
 [zsh]: https://ohmyz.sh/
 [fcitx5]: https://github.com/fcitx/fcitx5
 [rime_wanxiang]: https://github.com/amzxyz/rime_wanxiang
-[neovim]: https://github.com/neovim/neovim
 [helix]: https://helix-editor.com/
 [zed]: https://zed.dev/
 [VSCode]: https://github.com/microsoft/vscode
 [opencode]: https://github.com/opencode-ai/opencode
 [claude-code]: https://github.com/anthropics/claude-code
-[reasonix]: https://github.com/nixos-ai/reasonix
 [mpv]: https://github.com/mpv-player/mpv
 [vlc]: https://www.videolan.org/vlc/
 [fooyin]: https://github.com/fooyin/fooyin
 [rox]: https://github.com/zealsprince/rox
 [splayer-next]: https://github.com/SPlayer-Dev/SPlayer-Next
-[sonora]: https://github.com/sonorahq/sonora
-[spotify]: https://open.spotify.com/
-[spicetify-nix]: https://github.com/Gerg-L/spicetify-nix
 [obsidian]: https://obsidian.md/
 [OBS]: https://obsproject.com/
 [zen-browser]: https://zen-browser.app/
 [Maple Mono]: https://github.com/subframe7536/maple-font
 [Asuka Fonts]: https://github.com/zno233/asuka-fonts
 [LXGW WenKai]: https://github.com/lxgw/LxgwWenKai
-[NetworkManager]: https://wiki.gnome.org/Projects/NetworkManager
-[network-manager-applet]: https://gitlab.gnome.org/GNOME/network-manager-applet/
 [Papirus-Dark]: https://github.com/PapirusDevelopmentTeam/papirus-icon-theme
 [Bibata-Modern-Ice]: https://www.gnome-look.org/p/1197198
-[stylix]: https://github.com/nix-community/stylix
 [brave]: https://github.com/brave/brave-browser
 [lazyvim-nix]: https://github.com/pfassina/lazyvim-nix
+[agent-sandbox]: https://github.com/archie-judd/agent-sandbox.nix
+[nixpak]: https://github.com/nixpak/nixpak
+[idea]: https://www.jetbrains.com/idea/
+[calibre]: https://calibre-ebook.com/
+[readest]: https://github.com/readest/readest
+[venera-next]: https://github.com/CyrilPeng/Venera-Next
+[wps]: https://www.wps.com/
+[steam]: https://store.steampowered.com/
+[podman]: https://podman.io/
+[audacity]: https://www.audacityteam.org/
+[winc]: https://winc.si/
+[photocraft]: https://github.com/storytold/photocraft
+[imv]: https://sr.ht/~exec64/imv/
