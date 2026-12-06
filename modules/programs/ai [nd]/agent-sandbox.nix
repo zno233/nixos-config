@@ -9,6 +9,9 @@
 # Unwrapped mode: each agent also gets <outName>-unwrapped, which exports the
 # same env and execs the real binary with no sandbox; addUnwrapped.enable = false
 # on an agent drops it (addUnwrapped.name renames it).
+# The remaining upstream knobs (workspaceDir, maskedDirs/maskedFiles,
+# allowHeadlessBrowsers, javaProxyIntegration, injectedCredentials) pass through
+# unchanged; their defaults keep the previous behaviour.
 {
   inputs,
   ...
@@ -104,6 +107,22 @@
               default = [ ];
               description = "Files the agent may read only.";
             };
+            maskedDirs = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = ''
+                Directories inside an exposed path the agent may not read or
+                write (for example "$PWD/secrets").
+              '';
+            };
+            maskedFiles = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ ];
+              description = ''
+                Files inside an exposed path the agent may not read or write
+                (for example "$PWD/.env").
+              '';
+            };
             env = lib.mkOption {
               type = lib.types.attrsOf lib.types.str;
               default = { };
@@ -157,6 +176,59 @@
                 Refuses to launch when the user is in trusted-users (e.g. @wheel).
               '';
             };
+            workspaceDir = lib.mkOption {
+              type = lib.types.str;
+              default = "$PWD";
+              description = ''
+                Where the agent works, and what it can read and write. "$PWD"
+                (the launch directory), "~" and "$VAR" are expanded at launch.
+              '';
+            };
+            allowHeadlessBrowsers = lib.mkOption {
+              type = lib.types.listOf (
+                lib.types.enum [
+                  "chromium"
+                  "firefox"
+                ]
+              );
+              default = [ ];
+              description = ''
+                Headless browser engines to accommodate inside the sandbox.
+                On Linux this requires allowUnixSockets = true.
+              '';
+            };
+            javaProxyIntegration = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+              description = ''
+                Make Java and Maven trust the proxy. Requires allowedDomains,
+                and nixpkgs >= 25.05 (OpenSSL 3.4+).
+              '';
+            };
+            injectedCredentials = lib.mkOption {
+              type = lib.types.attrsOf (
+                lib.types.submodule {
+                  options = {
+                    secret = lib.mkOption { type = lib.types.str; };
+                    placeholder = lib.mkOption { type = lib.types.str; };
+                    hosts = lib.mkOption {
+                      type = lib.types.attrsOf lib.types.attrs;
+                      description = ''
+                        host -> { scheme = "bearer" | "basic" | "header" |
+                        "aws-sigv4"; username = "..."; header = "..."; }.
+                        Extra fields are upstream's business; passes through as-is.
+                      '';
+                    };
+                  };
+                }
+              );
+              default = { };
+              description = ''
+                Env var name -> credentials the proxy injects, so the agent
+                never sees the token. Requires allowedDomains; a name must not
+                also appear in env.
+              '';
+            };
           };
         };
 
@@ -173,12 +245,18 @@
             rwFiles
             roDirs
             roFiles
+            maskedDirs
+            maskedFiles
             env
             allowedDomains
             allowUnixSockets
             allowedHostPorts
             publishedPorts
             allowNix
+            workspaceDir
+            allowHeadlessBrowsers
+            javaProxyIntegration
+            injectedCredentials
             ;
           allowedPackages = agent.allowedPackages ++ cfg.extraTools;
         }

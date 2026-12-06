@@ -67,6 +67,13 @@
 
         # OpenCode 2 (llm-agents.nix `opencode2`, v2.x line). Installed as
         # `opencode`; the unsandboxed companion stays `opencode-unwrapped`.
+        #
+        # The TUI is only a client of a per-user background service, found via
+        # $XDG_STATE_HOME/opencode/service.json. Host and sandbox have separate
+        # loopbacks, so sharing that dir makes each side overwrite the other's
+        # registration ("managed service registration replaced"), and both TUIs
+        # reconnect forever — the connection dialog. Keep it sandbox-private;
+        # the database in ~/.local/share/opencode stays shared.
         opencode = {
           pkg = agentsPkgs.opencode2;
           binName = "opencode2";
@@ -75,7 +82,7 @@
           rwDirs = [
             "$HOME/.config/opencode"
             "$HOME/.local/share/opencode"
-            "$HOME/.local/state/opencode"
+            "$HOME/.local/state/opencode-sandbox"
             "$HOME/.cache/opencode"
           ];
           roFiles = [
@@ -83,6 +90,7 @@
             "$HOME/.config/git/.gitignore"
           ];
           env = {
+            XDG_STATE_HOME = "$HOME/.local/state/opencode-sandbox";
             ANTHROPIC_API_KEY = "\${ANTHROPIC_API_KEY:-}";
             OPENAI_API_KEY = "\${OPENAI_API_KEY:-}";
             DEEPSEEK_API_KEY = "\${DEEPSEEK_API_KEY:-}";
