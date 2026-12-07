@@ -24,11 +24,6 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #{{colors.surface_container_highest.default.hex_stripped}};
 }
-/* 禁用态用 38% 正文色，而不是 on_surface_variant：后者在浅色下与正常
- * 文字几乎同色，禁用项看不出区别。 */
-QPushButton:disabled {
-    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
-}
 QPushButton:checked {
     background-color: #{{colors.secondary_container.default.hex_stripped}};
     border-color: transparent;
@@ -40,6 +35,18 @@ QPushButton:default {
 }
 QPushButton:default:hover {
     background-color: #{{colors.primary.default.hex_stripped}};
+}
+/* 禁用态：M3 的 on_surface 12% 填充 + 38% 文字。
+ * 必须写在 :hover / :default 之后，并显式覆盖它们的组合：
+ * Qt 在禁用时仍会匹配 :hover，而 :default 会盖掉只改颜色的禁用规则。 */
+QPushButton:disabled,
+QPushButton:disabled:hover,
+QPushButton:disabled:pressed,
+QPushButton:default:disabled,
+QPushButton:default:disabled:hover {
+    background-color: {{colors.on_surface.default.rgba | set_alpha 0.12}};
+    color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
+    border-color: transparent;
 }
 
 QToolButton {
@@ -58,7 +65,13 @@ QToolButton:checked {
     background-color: #{{colors.secondary_container.default.hex_stripped}};
     color: #{{colors.on_secondary_container.default.hex_stripped}};
 }
-QToolButton:disabled {
+/* 纯图标按钮的禁用态在 M3 里没有容器，保持透明并挡住 hover 底色 */
+QToolButton:disabled,
+QToolButton:disabled:hover,
+QToolButton:disabled:pressed,
+QToolButton:disabled:checked {
+    background-color: transparent;
+    border-color: transparent;
     color: {{colors.on_surface.default.rgba | set_alpha 0.38}};
 }
 
@@ -271,18 +284,20 @@ QGroupBox::title {
 }
 
 /* 进度条 / 滑块 / 等级条：full 形状 */
+/* 为了百分比文字可读，放弃 M3 的 4dp 细条，改用 18px 高的胶囊条 */
 QProgressBar {
     background-color: #{{colors.surface_container_highest.default.hex_stripped}};
     border: none;
-    border-radius: 4px;
-    max-height: 8px;
+    border-radius: 9px;
+    min-height: 18px;
+    max-height: 18px;
     text-align: center;
     color: #{{colors.on_surface.default.hex_stripped}};
     font-size: 9pt;
 }
 QProgressBar::chunk {
     background-color: #{{colors.primary.default.hex_stripped}};
-    border-radius: 4px;
+    border-radius: 9px;
 }
 QSlider::groove:horizontal {
     background: #{{colors.surface_container_highest.default.hex_stripped}};

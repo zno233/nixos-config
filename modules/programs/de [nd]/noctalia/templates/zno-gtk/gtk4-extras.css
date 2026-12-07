@@ -33,6 +33,15 @@ tabbar tab {
   border-radius: 8px;
 }
 
+/* 右键菜单的高亮不做过渡：150ms 的渐入会让鼠标在菜单项之间移动时
+ * 高亮明显滞后于指针，菜单这种高频交互需要即时反馈。 */
+menuitem,
+popover menuitem,
+popover modelbutton,
+modelbutton {
+  transition: none;
+}
+
 /* medium：菜单/浮层容器（与 Qt 的 QMenu、QTabWidget::pane 对齐）
  * 去掉主题在 contents 上画的 1px 边框（GTK 自带 Adwaita 会保留这条），
  * 并把 background-clip 从 padding-box 改回 border-box：否则圆角处填充
