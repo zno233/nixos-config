@@ -69,7 +69,7 @@
 
         ## ── IDE ─────────────────────────────────────────────────────
         vscode-fhs
-        jetbrains.idea
+        intellij-idea
         # android-studio
         winc
 

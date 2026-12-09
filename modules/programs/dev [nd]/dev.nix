@@ -12,7 +12,6 @@
       nvim
       tomcat
       helix
-      zed
     ];
   };
 }

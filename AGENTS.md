@@ -19,7 +19,7 @@ zno-config/
 │   │   ├── ai [nd]/      # claude-code, opencode, dsh, agent-sandbox
 │   │   ├── browsers [nd]/# brave, zen
 │   │   ├── de [nd]/      # WM (niri), terminal, shell, theme, file manager, noctalia
-│   │   ├── dev [nd]/     # nvim, helix, zed, git, dev-tools
+│   │   ├── dev [nd]/     # nvim, helix, git, dev-tools
 │   │   ├── game [nd]/    # steam, gaming packages
 │   │   ├── media [nd]/   # mpv, fooyin, rox, splayer-next, sonora, vlc, obs-studio, gimp
 │   │   ├── note [nd]/    # obsidian

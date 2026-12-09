@@ -18,8 +18,8 @@
 "Mod+B" = { action = "spawn brave-origin", repeat = false }
 "Mod+E" = { action = "spawn nemo", repeat = false }
 "Alt+E" = { action = "spawn kitty yazi", repeat = false }
-'Mod+Alt+I' = { action = 'spawn zeditor "$HOME/zno-config/modules/programs/de [nd]/wm/umbriel/config/config.toml"', repeat = false }
-"Mod+Alt+N" = { action = "spawn zeditor $HOME/zno-config", repeat = false }
+'Mod+Alt+I' = { action = 'spawn winc "$HOME/zno-config/modules/programs/de [nd]/wm/umbriel/config/config.toml"', repeat = false }
+"Mod+Alt+N" = { action = "spawn winc $HOME/zno-config", repeat = false }
 "Ctrl+Shift+Escape" = { action = "spawn missioncenter", repeat = false }
 "Alt+M" = { action = "spawn SPlayer-Next", repeat = false }
 "Mod+Alt+M" = { action = "spawn sonora", repeat = false }

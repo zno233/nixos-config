@@ -38,7 +38,7 @@ Personal NixOS / nix-darwin + home-manager configuration, built with [flake-part
 | **Bar / Shell** | [noctalia-shell][noctalia-shell] |
 | **Input Method** | [fcitx5][fcitx5] + [rime_wanxiang][rime_wanxiang] |
 | **Text Editor** | [winc][winc] + [helix][helix] + [lazyvim-nix][lazyvim-nix] |
-| **IDE / Code** | [vscode-fhs][VSCode] + [zed][zed]  |
+| **IDE / Code** | [vscode-fhs][VSCode]  |
 | **AI Coding Agents** | [claude-code][claude-code] + [opencode][opencode] , all wrapped by [agent-sandbox][agent-sandbox] |
 | **System Monitor** | [btop][btop] + [mission-center][mission-center] |
 | **File Manager** | [nemo][nemo] |
@@ -182,7 +182,6 @@ Other dotfiles that I ~~copied~~ learned from:
 [fcitx5]: https://github.com/fcitx/fcitx5
 [rime_wanxiang]: https://github.com/amzxyz/rime_wanxiang
 [helix]: https://helix-editor.com/
-[zed]: https://zed.dev/
 [VSCode]: https://github.com/microsoft/vscode
 [opencode]: https://github.com/opencode-ai/opencode
 [claude-code]: https://github.com/anthropics/claude-code

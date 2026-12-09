@@ -23,7 +23,7 @@
 
         # Editors
         nano = "hx";
-        code = "zeditor"; # duplicate of `zed` (defined in dev/zed.nix)
+        code = "winc";
 
         # Info
         ff = "fastfetch";

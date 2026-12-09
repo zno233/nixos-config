@@ -54,10 +54,10 @@
                 block = true;
               }
             ];
-            zed = [
+            winc = [
               {
-                run = "zeditor --new %s";
-                desc = "Open with Zed";
+                run = "winc %s";
+                desc = "Open with Winc";
                 orphan = true;
               }
             ];
@@ -86,7 +86,7 @@
                 url = "*/";
                 use = [
                   "open"
-                  "zed"
+                  "winc"
                   "pick"
                   "reveal"
                 ];
@@ -112,7 +112,7 @@
                 use = [
                   "edit"
                   "open"
-                  "zed"
+                  "winc"
                   "pick"
                   "reveal"
                 ];
@@ -122,7 +122,7 @@
                 use = [
                   "edit"
                   "open"
-                  "zed"
+                  "winc"
                   "pick"
                   "reveal"
                 ];
@@ -148,7 +148,7 @@
                 use = [
                   "edit"
                   "open"
-                  "zed"
+                  "winc"
                   "pick"
                   "reveal"
                 ];

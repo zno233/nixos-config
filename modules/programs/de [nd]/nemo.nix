@@ -42,16 +42,16 @@
         #   Quote=double
         # '';
         # 4. 使用 Zed 打开文件/目录
-        "nemo/actions/zed.nemo_action".text = ''
-          [Nemo Action]
-          Name=Open with Zed
-          Comment=Open with Zed Editor
-          Exec=zeditor --new %F
-          Icon-Name=zed
-          Selection=any
-          Extensions=any;
-          Quote=double
-        '';
+        # "nemo/actions/zed.nemo_action".text = ''
+        #   [Nemo Action]
+        #   Name=Open with Zed
+        #   Comment=Open with Zed Editor
+        #   Exec=zeditor --new %F
+        #   Icon-Name=zed
+        #   Selection=any
+        #   Extensions=any;
+        #   Quote=double
+        # '';
         # 5.使用 Winc 打开文件/目录
         "nemo/actions/winc.nemo_action".text = ''
           [Nemo Action]
