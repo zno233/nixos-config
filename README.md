@@ -41,7 +41,7 @@ Personal NixOS / nix-darwin + home-manager configuration, built with [flake-part
 | **IDE / Code** | [vscode-fhs][VSCode]  |
 | **AI Coding Agents** | [claude-code][claude-code] + [opencode][opencode] , all wrapped by [agent-sandbox][agent-sandbox] |
 | **System Monitor** | [btop][btop] + [mission-center][mission-center] |
-| **File Manager** | [nemo][nemo] |
+| **File Manager** | [luciole][luciole] + [nemo][nemo]   |
 | **Image / Photo** | [photocraft][photocraft] + [imv][imv] |
 | **Fonts** | [Asuka Fonts][Asuka Fonts] + [LXGW WenKai][LXGW WenKai] |
 | **Gtk & Qt Theme** | Noctalia-generated templates |
@@ -213,3 +213,4 @@ Other dotfiles that I ~~copied~~ learned from:
 [winc]: https://winc.si/
 [photocraft]: https://github.com/storytold/photocraft
 [imv]: https://sr.ht/~exec64/imv/
+[luciole]: https://github.com/noctalia-dev/luciole

@@ -23,6 +23,7 @@
       gnome # gnome apps
       # gtk # gtk theme
       kitty # terminal
+      luciole # file manager
       nemo # file manager
       # wm # window manager
       xdg-mimes # xdg config

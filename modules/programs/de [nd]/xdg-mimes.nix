@@ -15,7 +15,7 @@
         image = [ "imv-dir.desktop" ];
         audio = [ "rox.desktop" ];
         video = [ "mpv.desktop" ];
-        directory = [ "nemo.desktop" ];
+        directory = [ "dev.noctalia.luciole.desktop" ];
         office = [ "wps-office-wps.desktop" ];
         pdf = [ "wps-office-pdf.desktop" ];
         terminal = [ "kitty.desktop" ];
