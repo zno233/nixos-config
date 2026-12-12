@@ -1,0 +1,10 @@
+#!/bin/sh
+# 从 Nemo action 迁移：Exec=peazip -ext2here %F
+# 选中项作为独立参数传入，逐个解压到各自所在目录。
+set -eu
+
+[ "$#" -gt 0 ] || exit 0
+
+for archive in "$@"; do
+  peazip -ext2here "$archive"
+done

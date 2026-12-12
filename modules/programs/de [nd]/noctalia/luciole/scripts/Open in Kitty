@@ -1,0 +1,14 @@
+#!/bin/sh
+# 从 Nemo action 迁移：Exec=kitty --directory %F
+# 选中文件夹则在该文件夹打开；未选中（背景菜单）则在当前面板目录打开。
+set -eu
+
+target=$PWD
+for path in "$@"; do
+  if [ -d "$path" ]; then
+    target=$path
+    break
+  fi
+done
+
+exec kitty --directory "$target"

@@ -1,0 +1,7 @@
+#!/bin/sh
+# 从 Nemo action 迁移：Exec=winc %F
+set -eu
+
+[ "$#" -gt 0 ] || exit 0
+
+exec winc "$@"
