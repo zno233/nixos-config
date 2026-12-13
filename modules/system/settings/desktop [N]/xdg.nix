@@ -50,7 +50,8 @@
         # and vscode has open like `External Uri Openers`
         xdgOpenUsePortal = true;
         extraPortals = with pkgs; [
-          xdg-desktop-portal-gtk # for provides file picker / OpenURI
+          xdg-desktop-portal-gtk # for provides OpenURI
+          luciole # FileChooser backend（文件对话框）
         ];
       };
     };

@@ -21,6 +21,10 @@
         "umbriel"
         "gtk"
       ];
+      "org.freedesktop.impl.portal.FileChooser" = [
+        "luciole"
+        "gtk"
+      ];
       "org.freedesktop.impl.portal.ScreenCast" = "umbriel";
       "org.freedesktop.impl.portal.Screenshot" = "umbriel";
       "org.freedesktop.impl.portal.Secret" = "gnome-keyring";
