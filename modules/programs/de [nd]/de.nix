@@ -20,7 +20,7 @@
       fastfetch # fetch tool
       fzf # fuzzy finder
       ghostty # terminal
-      gnome # gnome apps
+      # gnome # gnome apps
       # gtk # gtk theme
       kitty # terminal
       luciole # file manager
