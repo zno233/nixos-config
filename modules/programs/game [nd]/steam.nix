@@ -41,6 +41,7 @@
       '';
 
       environment.systemPackages = with pkgs; [
+        # heronite # Fast native game launcher for Steam, Epic, GOG, emulators and more
         lutris # 支持多游戏平台
         gamemode # 提升游戏性能动态管理
         mangohud # 游戏 HUD 显示帧率等信息

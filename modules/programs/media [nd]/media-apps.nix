@@ -38,6 +38,7 @@
         audacity # audio editor
 
         ## ── Misc ────────────────────────────────────────────────────
+        # frame-media-converter # Native desktop interface for FFmpeg media conversion
         # media-downloader
         # soundwireserver
       ];
