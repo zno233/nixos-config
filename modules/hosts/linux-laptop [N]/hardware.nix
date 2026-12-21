@@ -22,6 +22,13 @@
         open = true;
         nvidiaSettings = true;
         package = config.boot.kernelPackages.nvidiaPackages.latest;
+
+        # 来源: CachyOS usr/lib/modprobe.d/nvidia.conf — 跳过显存分配清零（性能优先，有轻微安全取舍）
+        # 来源: CachyOS README.md — NVreg_EnableS0ixPowerManagement=1，s2idle/S0ix 省电
+        moduleParams.nvidia = {
+          NVreg_InitializeSystemMemoryAllocations = 0;
+          NVreg_EnableS0ixPowerManagement = 1;
+        };
       };
 
       # 1.1 启用 NVIDIA 容器工具包

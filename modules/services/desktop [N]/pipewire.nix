@@ -45,13 +45,13 @@
           domain = "@audio";
           item = "rtprio";
           type = "-";
-          value = "80";
+          value = "99";
         }
         {
           domain = "@audio";
           item = "nice";
           type = "-";
-          value = "-19";
+          value = "-11";
         }
       ];
 

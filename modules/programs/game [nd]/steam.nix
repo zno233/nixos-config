@@ -33,9 +33,8 @@
         gamemode.enable = true;
       };
 
-      # 启用 ntsync 模块，此为 Wine 的同步优化补丁
+      # ntsync：Wine/Proton 同步原语
       boot.kernelModules = [ "ntsync" ];
-
       services.udev.extraRules = ''
         KERNEL=="ntsync*", MODE="0666"
       '';
