@@ -46,7 +46,7 @@ binds {
     // XF86AudioMicMute allow-when-locked=true { spawn "swayosd-client" "--input-volume" "mute-toggle"; }
 
     // ==================== 亮度控制 ====================
-    // 已迁移至 mandara-shell.kdl（Mandara brightness IPC，带 OSD）
+    // 已迁移至 noctalia-shell.kdl（noctalia brightness IPC，带 OSD）
     // XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class" "backlight" "set" "+5%"; }
     // XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class" "backlight" "set" "5%-"; }
 

@@ -44,7 +44,6 @@
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    mandara.url = "github:theHamdiz/mandara";
     niri = {
       url = "github:epireyn/niri-flake";
       inputs = {

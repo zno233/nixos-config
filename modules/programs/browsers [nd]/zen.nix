@@ -18,9 +18,8 @@
 
     programs.zen-browser.enable = true;
 
-    # 窗口按钮样式 zno-buttons.css 及配色 CSS 位于 profile 的 chrome/ 目录。
-    # 旧的 Noctalia 模板已停用；如需自动配色，可在 Mandara Studio 中导入自定义模板
-    # 生成 zen-colors.css / zen-content-colors.css（模板语法与旧 Noctalia 不同）。
+    # zno 窗口按钮样式（改写自 aohg-noctalia-themes）由 firefox-apply.sh 复制到
+    # profile 的 chrome/ 目录；Zen 配色 CSS 由 Noctalia 模板实时生成。
     programs.zen-browser.profiles.default = {
       userChrome = lib.mkAfter ''
         @import url("zno-buttons.css");

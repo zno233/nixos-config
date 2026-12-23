@@ -5,10 +5,10 @@
 
       settings = {
         color = {
-          # 由 Mandara GUI 的 cava 集成（Studio → 模板 → Mandara apps）生成
-          # ~/.config/cava/themes/mandara。
-          # 值里带引号，生成 `theme = "mandara"`，与 Mandara 生成的主题名一致。
-          theme = ''"mandara"'';
+          # 由 Noctalia 内置 cava 模板实时生成 themes/noctalia。
+          # 值里带引号，生成 `theme = "noctalia"`，与模板 apply.sh 的匹配格式一致，
+          # 否则它会尝试重写这个只读的 HM 软链并报错。
+          theme = ''"noctalia"'';
         };
 
         # color = {

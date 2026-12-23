@@ -109,9 +109,6 @@
       xdg.configFile."niri/clavis-shell.kdl" = {
         source = ./config/clavis-shell.kdl;
       };
-      xdg.configFile."niri/mandara-shell.kdl" = {
-        source = ./config/mandara-shell.kdl;
-      };
       xdg.configFile."niri/noctalia-shell.kdl" = {
         source = ./config/noctalia-shell.kdl;
       };

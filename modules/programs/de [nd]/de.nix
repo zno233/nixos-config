@@ -6,8 +6,7 @@
   flake.modules.nixos.de = {
     imports = with inputs.self.modules.nixos; [
       wm
-      mandara # 替代 noctalia-greeter（Mandara Login）
-      # noctalia-greeter
+      noctalia-greeter
       # plasma
     ];
   };
@@ -33,8 +32,7 @@
 
       ### using shell (only one active)
       # clavis
-      mandara # 替代 noctalia
-      # noctalia
+      noctalia
       # inir
 
       ### de without shell

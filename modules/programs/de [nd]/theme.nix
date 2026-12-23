@@ -8,9 +8,8 @@
     }:
     {
       # 桌面主题的静态部分：光标、图标、GTK/Qt 框架配置。
-      # GTK 基础颜色由 Mandara Studio → Templates → Mandara apps 的内置 GTK
-      # 集成生成；GTK 字阶/圆角/阴影/窗口按钮与 Qt 配色/QSS 由从 Noctalia
-      # 迁移来的自定义模板生成（见 mandara/templates/）。这里不写构建时配色。
+      # 颜色已全部交给 Noctalia 的模板（builtin gtk3/gtk4/qt + 用户模板）实时生成，
+      # 这里不再有任何构建时配色。
 
       home.packages = with pkgs; [
         bibata-cursors
@@ -30,8 +29,8 @@
         enable = true;
 
         # 正文按 Material 3 的 body medium（14px ≈ 11pt）取整。
-        # 字体层级由迁移的 GTK 自定义模板（zno-gtk/gtk4-imports.css /
-        # gtk3-imports.css）控制，因为 GTK 的字体选项只有全局字号，做不到分组件。
+        # 标题、次要文本等层级在 zno-gtk 的 gtk.css / gtk3.css 模板里用 CSS 设置，
+        # 因为 GTK 的字体选项只有全局字号，做不到分组件。
         font = {
           name = "sans-serif";
           size = 11;
@@ -46,15 +45,14 @@
           package = pkgs.papirus-icon-theme.override { color = "green"; };
         };
 
-        # GTK3 用 adw-gtk3 提供基础 Adwaita 外观，颜色由 Mandara 的 GTK
-        # 集成（gtk-3.0/mandara-colors.css 及 gtk.css 中的 @import）叠加
+        # GTK3 用 adw-gtk3 提供基础 Adwaita 外观，颜色由 noctalia.css 叠加
         theme = {
           name = "adw-gtk3-dark";
           package = pkgs.adw-gtk3;
         };
 
         # GTK4 不需要主题包：libadwaita 只认 CSS，且若 theme 非空 HM 会生成
-        # gtk-4.0/gtk.css，与 Mandara 的 GTK 集成写入的 @import 争抢该文件。
+        # gtk-4.0/gtk.css，与 Noctalia 的 gtk 模板争抢该文件。
         gtk4.theme = null;
 
         gtk2 = {
@@ -77,9 +75,8 @@
       # 与 gtk.colorScheme 一起把系统默认固定为暗色。
       dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
 
-      # Qt：使用 qtct + Breeze，配色读取 Mandara 自定义模板 qtct_colors 写出的
-      # colors/zno.conf（独立文件名，避免与内置 Qt 集成的 mandara.conf 冲突）；
-      # QSS 由 qtct_qss 模板写出并通过 qt6ct 的 Interface.stylesheets 注入。
+      # Qt：使用 qtct + Breeze，读取 Noctalia 内置 qt 模板实时写出的
+      # colors/noctalia.conf；Kvantum 的构建时配色已移除。
       qt = {
         enable = true;
         platformTheme.name = "qtct";
@@ -91,7 +88,7 @@
             style = "Breeze";
             standard_dialogs = "xdgdesktopportal";
             icon_theme = "Papirus-Dark";
-            color_scheme_path = "${config.home.homeDirectory}/.config/qt5ct/colors/zno.conf";
+            color_scheme_path = "${config.home.homeDirectory}/.config/qt5ct/colors/noctalia.conf";
           };
           # qtct 只提供 general / fixed 两档字号（qt6ct 的 fontspage 只读写这两个键），
           # 所以 Qt 侧按 Material 3 的 body medium（14px ≈ 11pt）和等宽文本设置；
@@ -108,7 +105,7 @@
             style = "Breeze";
             standard_dialogs = "xdgdesktopportal";
             icon_theme = "Papirus-Dark";
-            color_scheme_path = "${config.home.homeDirectory}/.config/qt6ct/colors/zno.conf";
+            color_scheme_path = "${config.home.homeDirectory}/.config/qt6ct/colors/noctalia.conf";
           };
           # qtct 只提供 general / fixed 两档字号（qt6ct 的 fontspage 只读写这两个键），
           # 所以 Qt 侧按 Material 3 的 body medium（14px ≈ 11pt）和等宽文本设置；
@@ -117,9 +114,8 @@
             general = ''"sans-serif,11"'';
             fixed = ''"monospace,10"'';
           };
-          # Material 3 的形状/间距/状态 QSS，由 Mandara 自定义模板 qtct_qss
-          # 生成到 mandara/templates/qtct/zno-material.qss.tmpl 对应的输出路径。
-          # qt6ct 会通过 qApp->setStyleSheet 把它注入所有 Qt Widgets 应用。
+          # Material 3 的形状/间距/状态 QSS，由 Noctalia 的 qtct_qss 模板生成。
+          # qt6ct 会把这个文件通过 qApp->setStyleSheet 注入所有 Qt Widgets 应用。
           Interface.stylesheets = [
             "${config.home.homeDirectory}/.config/qt6ct/qss/zno-material.qss"
           ];

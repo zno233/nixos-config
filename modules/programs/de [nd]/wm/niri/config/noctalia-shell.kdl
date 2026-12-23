@@ -1,59 +1,54 @@
 // ============================================================
-// Noctalia Shell 旧配置（已停用，保留备查）
-// 由 Mandara 替代；以下内容全部注释，不参与 Niri 配置。
-// ============================================================
-//
-// ============================================================
 // Noctalia Shell 集成
 // ============================================================
-//
-// binds {
-//     ==================== Noctalia 特有绑定 ====================
-//
-//     Mod+S             hotkey-overlay-title="控制面板" { spawn-sh "noctalia msg panel-toggle control-center"; }
-//     Super+Alt+L       hotkey-overlay-title="锁屏" { spawn-sh "noctalia msg session lock"; }
-//     Mod+Shift+Escape  hotkey-overlay-title="电源" { spawn-sh "noctalia msg panel-toggle session"; }
-//     Mod+D             hotkey-overlay-title="应用启动器" { spawn-sh "noctalia msg panel-toggle launcher"; }
-//     Mod+V             hotkey-overlay-title="剪切板" { spawn-sh "noctalia msg panel-toggle clipboard"; }
-//     Mod+Shift+W hotkey-overlay-title="桌面小组件" { spawn "noctalia" "ipc" "call" "desktopWidgets" "toggle"; }
-//
-//     ==================== 媒体控制 ====================
-//
-//     Mod+Alt+Space { spawn-sh "noctalia msg media toggle"; }
-//     Mod+Alt+Left  { spawn-sh "noctalia msg media previous"; }
-//     Mod+Alt+Right { spawn-sh "noctalia msg media next"; }
-//
-//     ==================== 音量与亮度 ====================
-//
-//     XF86AudioRaiseVolume  { spawn-sh "noctalia msg volume-up"; }
-//     XF86AudioLowerVolume  { spawn-sh "noctalia msg volume-down"; }
-//     XF86AudioMute         { spawn-sh "noctalia msg volume-mute"; }
-//     XF86MonBrightnessUp   { spawn-sh "noctalia msg brightness-up"; }
-//     XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
-// }
-//
+
+binds {
+    // ==================== Noctalia 特有绑定 ====================
+
+    Mod+S             hotkey-overlay-title="控制面板" { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Super+Alt+L       hotkey-overlay-title="锁屏" { spawn-sh "noctalia msg session lock"; }
+    Mod+Shift+Escape  hotkey-overlay-title="电源" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+D             hotkey-overlay-title="应用启动器" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+V             hotkey-overlay-title="剪切板" { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    // Mod+Shift+W hotkey-overlay-title="桌面小组件" { spawn "noctalia" "ipc" "call" "desktopWidgets" "toggle"; }
+
+    // ==================== 媒体控制 ====================
+
+    Mod+Alt+Space { spawn-sh "noctalia msg media toggle"; }
+    Mod+Alt+Left  { spawn-sh "noctalia msg media previous"; }
+    Mod+Alt+Right { spawn-sh "noctalia msg media next"; }
+
+    // ==================== 音量与亮度 ====================
+
+    XF86AudioRaiseVolume  { spawn-sh "noctalia msg volume-up"; }
+    XF86AudioLowerVolume  { spawn-sh "noctalia msg volume-down"; }
+    XF86AudioMute         { spawn-sh "noctalia msg volume-mute"; }
+    XF86MonBrightnessUp   { spawn-sh "noctalia msg brightness-up"; }
+    XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
+}
+
 // ============================================================
 // 启动
 // ============================================================
-//
+
 // 启动 shell
-// spawn-at-startup "noctalia"
+spawn-at-startup "noctalia"
 // 启动 3 秒后锁定屏幕（避免启动过程中露出桌面）
 // spawn-sh-at-startup "sleep 3 && noctalia msg session lock"
-//
+
 // ============================================================
 // 壁纸层
 // ============================================================
-//
-// layer-rule {
-//     match namespace="^noctalia-wallpaper"
-//     place-within-backdrop true
-// }
-//
+
+layer-rule {
+    match namespace="^noctalia-wallpaper"
+    place-within-backdrop true
+}
+
 // ============================================================
-// 旧 patch.kdl 中的 Noctalia 相关规则（已移入此处并注释）
+// 背景模糊与窗口规则
 // ============================================================
-//
+
 // 全区域模糊（不使用 xray）
 // layer-rule {
 //     match namespace=r#"^noctalia-(background|launcher-overlay|dock)-.*$"#
@@ -61,20 +56,20 @@
 //         xray false
 //     }
 // }
-//
+
 // 关闭所有 Noctalia 表面的 xray，使模糊效果更真实
-// layer-rule {
-//     match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel)$"#
-//     background-effect {
-//         xray false
+layer-rule {
+    match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel)$"#
+    background-effect {
+        xray false
         // blur false
-//     }
-// }
-//
+    }
+}
+
 // Noctalia 设置窗口：浮动
-// window-rule {
-//     match app-id=r#"^dev\.noctalia\.Noctalia$"# title=r#"^Noctalia Settings$"#
-//     open-floating true
-//     default-column-width { proportion 0.5; }
-//     default-window-height { proportion 0.75; }
-// }
+window-rule {
+    match app-id=r#"^dev\.noctalia\.Noctalia$"# title=r#"^Noctalia Settings$"#
+    open-floating true
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.75; }
+}
