@@ -1,0 +1,34 @@
+// ============================================================
+// Mandara Shell 集成
+// ============================================================
+
+binds {
+    // ==================== Mandara 特有绑定 ====================
+
+    Mod+S             hotkey-overlay-title="控制面板" { spawn-sh "mandara msg sidebar toggle"; }
+    Super+Alt+L       hotkey-overlay-title="锁屏" { spawn-sh "mandara msg lock"; }
+    Mod+Shift+Escape  hotkey-overlay-title="电源" { spawn-sh "mandara msg session menu toggle"; }
+    Mod+D             hotkey-overlay-title="应用启动器" { spawn-sh "mandara msg launcher toggle"; }
+    Mod+V             hotkey-overlay-title="剪切板" { spawn-sh "mandara msg panel toggle clipboard"; }
+
+    // ==================== 媒体控制 ====================
+
+    Mod+Alt+Space { spawn-sh "mandara msg media play-pause"; }
+    Mod+Alt+Left  { spawn-sh "mandara msg media previous"; }
+    Mod+Alt+Right { spawn-sh "mandara msg media next"; }
+
+    // ==================== 音量与亮度 ====================
+
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "mandara msg audio volume up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "mandara msg audio volume down"; }
+    XF86AudioMute         allow-when-locked=true { spawn-sh "mandara msg audio mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "mandara msg brightness up 10"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "mandara msg brightness down 10"; }
+}
+
+// ============================================================
+// 启动
+// ============================================================
+
+// 启动 Mandara shell（不启用 HM 的 systemd 服务，避免重复启动）
+spawn-at-startup "mandara"

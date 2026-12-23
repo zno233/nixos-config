@@ -1,0 +1,99 @@
+/*
+ * zno 用户模板：GTK4/libadwaita 窗口按钮（Umbriel 风格）。
+ *
+ * 由 gtk4-input.sh 填充占位符，生成按钮底板颜色、SVG 字形与几何尺寸；
+ * 颜色来自 Mandara 调色板的 terminal_normal_* / terminal_background /
+ * surface_container 角色。
+ * 其他样式（hover、菜单、列表等）见 gtk4-extras.css。
+ */
+
+windowcontrols:not(.empty) {
+  border-spacing: __ZNO_BUTTON_GAP__px;
+  margin: 0 9px;
+}
+
+windowcontrols:not(.empty) > button {
+  min-width: __ZNO_BUTTON_SIZE__px;
+  min-height: __ZNO_BUTTON_SIZE__px;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+}
+
+/* 自带的 1px 图标只占位，圆点背景和 symbol 都画在 image 上。 */
+windowcontrols:not(.empty) > button > image {
+  -gtk-icon-size: 0px;
+  min-width: __ZNO_BUTTON_SIZE__px;
+  min-height: __ZNO_BUTTON_SIZE__px;
+  padding: 0;
+  border-radius: __ZNO_BUTTON_RADIUS__;
+  color: transparent;
+  background-color: transparent;
+  background-size: __ZNO_BUTTON_SIZE__px __ZNO_BUTTON_SIZE__px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+windowcontrols:not(.empty) > button.close > image {
+  background-color: __ZNO_CLOSE_BACKGROUND__;
+  background-image: __ZNO_CLOSE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND__;
+  background-image: __ZNO_MINIMIZE_GLYPH_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.close:hover > image {
+  background-color: __ZNO_CLOSE_BACKGROUND_HOVER__;
+  background-image: __ZNO_CLOSE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.close:active > image {
+  background-color: __ZNO_CLOSE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_CLOSE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize:hover > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_HOVER__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.maximize:active > image {
+  background-color: __ZNO_MAXIMIZE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_MAXIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize:hover > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_HOVER__;
+  background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+windowcontrols:not(.empty) > button.minimize:active > image {
+  background-color: __ZNO_MINIMIZE_BACKGROUND_ACTIVE__;
+  background-image: __ZNO_MINIMIZE_GLYPH_HOVER_IMAGE__;
+}
+
+/* 禁用态（niri 平铺时 minimize 会被标记为 disabled）保持满色：
+ * 这里不降透明度，由 gtk-imports.css 的 windowcontrols:disabled 规则统一处理。 */
+
+/* client_maximize="edges" 时最大化是 maximize-to-edges，用方角；
+ * "column" 是普通最大化，保留窗口圆角。 */
+window.csd.maximized windowcontrols > button > image {
+  border-radius: __ZNO_MAXIMIZED_RADIUS__;
+}
+
+/* 窗口按钮按下时不要轮廓。 */
+windowcontrols > button:active,
+windowcontrols > button:checked {
+  outline: none;
+}
+

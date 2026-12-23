@@ -1,0 +1,153 @@
+/* zno 用户模板：GTK4 形状与高度覆盖。
+ * 由 gtk4-input.sh 拼接进 gtk4-input.css，经 Mandara 模板引擎渲染后写入
+ * gtk-4.0/mandara-user-*.css，并由 gtk.css 导入。
+ * 采用 Material 3 的形状比例：full（胶囊）、small 8、medium 12、large 16。
+ * 只设置形状/阴影，不设置颜色 —— 基础配色由 Mandara GTK 集成写出的
+ * mandara-colors.css（@define-color）负责；阴影颜色直接取 Mandara 调色板。
+ * 窗口按钮样式见 gtk4-buttons.css。 */
+
+/* 按钮：12px 圆角。
+ * M3 默认是 full（胶囊），但 Qt 的 border-radius 达到高度一半时会退化成直角，
+ * 为了让 GTK 与 Qt 观感一致，两边统一用 medium（12px）圆角。 */
+button:not(.close):not(.maximize):not(.minimize),
+headerbar button:not(.close):not(.maximize):not(.minimize):not(.text-button) {
+  border-radius: 12px;
+}
+
+/* extra-small：工具提示、角标 */
+tooltip,
+.badge,
+.numeric {
+  border-radius: 4px;
+}
+
+/* small：输入框、菜单项、标签页、分段控件 */
+entry,
+spinbutton,
+menuitem,
+popover menuitem,
+popover modelbutton,
+modelbutton,
+toggle-group,
+toggle-group > toggle,
+notebook > header tab,
+tabbar tab {
+  border-radius: 8px;
+}
+
+/* 右键菜单的高亮不做过渡：150ms 的渐入会让鼠标在菜单项之间移动时
+ * 高亮明显滞后于指针，菜单这种高频交互需要即时反馈。 */
+menuitem,
+popover menuitem,
+popover modelbutton,
+modelbutton {
+  transition: none;
+}
+
+/* medium：菜单/浮层容器（与 Qt 的 QMenu、QTabWidget::pane 对齐）
+ * 去掉主题在 contents 上画的 1px 边框（GTK 自带 Adwaita 会保留这条），
+ * 并把 background-clip 从 padding-box 改回 border-box：否则圆角处填充
+ * 会被裁在边框内侧，和描边之间露出一条缝。 */
+popover > contents,
+popover.menu > contents,
+.popover.menu > contents {
+  border: none;
+  background-clip: border-box;
+  border-radius: 12px;
+}
+
+/* medium：卡片、列表行、导航栏 */
+listview row,
+list row.row,
+list.navigation-sidebar row,
+listview row widget.activatable.card,
+list row widget.activatable.card,
+listview row .card,
+list row .card,
+box list {
+  box-shadow: none;
+  border-radius: 12px;
+}
+
+/* large：对话框 / 模态窗口内容 */
+window.dialog,
+dialog,
+messagedialog,
+window.dialog > contents {
+  border-radius: 16px;
+}
+
+/* Material 3 elevation：菜单/浮层 2 级，对话框 3 级。
+ * 阴影取调色板的 shadow 角色而不是写死黑色：深色下是近黑，浅色下是
+ * 柔和的灰绿，避免浅色主题里 30% 纯黑阴影显得过重。 */
+popover > contents,
+popover.menu > contents,
+.popover.menu > contents {
+  box-shadow:
+    0 1px 2px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 2px 6px 2px {{colors.shadow.default.rgba | set_alpha 0.14}};
+}
+
+window.dialog,
+dialog,
+messagedialog {
+  box-shadow:
+    0 1px 3px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 4px 8px 3px {{colors.shadow.default.rgba | set_alpha 0.14}};
+}
+
+.card {
+  box-shadow:
+    0 1px 2px {{colors.shadow.default.rgba | set_alpha 0.28}},
+    0 1px 3px 1px {{colors.shadow.default.rgba | set_alpha 0.14}};
+}
+
+/* 进度条 / 滑块 / 等级条：full 形状，和 Qt 侧一致 */
+progressbar trough,
+levelbar trough {
+  border-radius: 9999px;
+}
+
+progressbar progress,
+levelbar block,
+scale trough,
+scale slider {
+  border-radius: 9999px;
+}
+
+/* 分隔条：不画边框，避免和圆角卡片冲突 */
+paned > separator {
+  background-color: transparent;
+}
+
+frame > border {
+  border-radius: 12px;
+}
+
+/* 拆分 .linked 组：M3 要求独立按钮之间留 8dp，libadwaita 却用较高特异性
+ * 的规则把相邻子项拼成一组（后一项 margin-left:-1px，相邻内侧圆角置 0）。
+ * 普通选择器压不过它，所以这里按同样的选择器形状覆盖：恢复每颗按钮的
+ * 完整 12px 圆角，并补回 8dp 间距。button / menubutton / dropdown /
+ * combobox 四种相邻子项都要处理，否则只拆开一半。 */
+.linked:not(.vertical) > button:dir(ltr):not(:first-child),
+.linked:not(.vertical) > button:dir(rtl):not(:last-child),
+.linked:not(.vertical) > menubutton:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > menubutton:dir(rtl):not(:last-child) > button,
+.linked:not(.vertical) > dropdown:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > dropdown:dir(rtl):not(:last-child) > button,
+.linked:not(.vertical) > combobox:dir(ltr):not(:first-child) > button,
+.linked:not(.vertical) > combobox:dir(rtl):not(:last-child) > button {
+  border-radius: 12px;
+  margin-left: 8px;
+}
+
+.linked:not(.vertical) > button:dir(ltr):not(:last-child),
+.linked:not(.vertical) > button:dir(rtl):not(:first-child),
+.linked:not(.vertical) > menubutton:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > menubutton:dir(rtl):not(:first-child) > button,
+.linked:not(.vertical) > dropdown:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > dropdown:dir(rtl):not(:first-child) > button,
+.linked:not(.vertical) > combobox:dir(ltr):not(:last-child) > button,
+.linked:not(.vertical) > combobox:dir(rtl):not(:first-child) > button {
+  border-radius: 12px;
+}

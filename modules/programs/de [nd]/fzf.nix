@@ -19,8 +19,8 @@
       };
 
       ## Theme
-      # 颜色由 Noctalia 生成到 ~/.config/fzf/themes/noctalia.sh，
-      # 由 zsh 启动时 source 并追加到 FZF_DEFAULT_OPTS。
+      # 如通过 Mandara Studio 导入自定义 fzf 模板，可生成到
+      # ~/.config/fzf/themes/mandara.sh，由 zsh 启动时 source 并追加到 FZF_DEFAULT_OPTS。
       defaultOptions = [
         "--border='double' --border-label='' --preview-window='border-sharp' --prompt='> '"
         "--marker='>' --pointer='>' --separator='─' --scrollbar='│'"

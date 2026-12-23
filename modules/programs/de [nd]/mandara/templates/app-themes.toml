@@ -1,0 +1,72 @@
+# Mandara 应用主题自定义模板导入清单。
+# 在 Mandara Studio 的 Templates → Your templates 中编辑，或执行：
+#   mandara msg theme apps import ~/.config/mandara/templates/app-themes.toml
+# 导入只会新增条目，默认不启用；请在 Studio 中逐个打开。
+#
+# 除 Mandara 内置模板未覆盖的客户端（fzf / Yazi / Zen Browser）外，
+# 还包含从 Noctalia 迁移的自定义 GTK/Qt 主题模板（zno-gtk / qtct）。
+# GTK 基础配色由 Studio 的 Templates → Mandara apps 内置 GTK 集成生成；
+# 这里通过 gtk_extension 叠加字阶、圆角、阴影与窗口按钮，避免直接写 gtk.css。
+# Qt 配色/QSS 使用独立文件名 zno.conf，避免与内置 Qt 集成的 mandara.conf
+# 争夺文件所有权。
+
+# ---- GTK4：hook 先生成缓存 CSS/SVG，再由 gtk_extension 模板安装并导入 gtk.css ----
+# 注意：必须同时启用 zno_gtk4_hook 和 zno_gtk4（index=1 的 hook 会先执行）。
+
+[templates.zno_gtk4_hook]
+pre_hook = "bash \"{{ config_dir }}/zno-gtk/gtk4-input.sh\" {{ mode }} {{ colors.surface_container.default.hex }} {{ colors.terminal_normal_red.default.hex }} {{ colors.terminal_normal_yellow.default.hex }} {{ colors.terminal_normal_green.default.hex }} {{ colors.terminal_background.default.hex }}"
+index = 1
+
+[templates.zno_gtk4]
+input_path = '$XDG_CACHE_HOME/mandara/zno-gtk/gtk4-input.css'
+gtk_extension = 'gtk4'
+index = 6
+
+# ---- GTK3：静态 Material 3 样式，通过 gtk_extension=gtk3 导入 gtk.css ----
+
+[templates.zno_gtk3]
+input_path = 'zno-gtk/gtk3-imports.css'
+gtk_extension = 'gtk3'
+index = 6
+
+# ---- Qt：配色方案（qt5ct/qt6ct）与 qt6ct 全局 QSS ----
+
+[templates.qtct_colors]
+input_path = 'qtct/qtct.conf.tmpl'
+output_path = ['$XDG_CONFIG_HOME/qt5ct/colors/zno.conf', '$XDG_CONFIG_HOME/qt6ct/colors/zno.conf']
+index = 5
+
+[templates.qtct_qss]
+input_path = 'qtct/zno-material.qss.tmpl'
+output_path = '$XDG_CONFIG_HOME/qt6ct/qss/zno-material.qss'
+index = 5
+
+[templates.fzf]
+input_path = 'fzf/fzf.sh.tmpl'
+output_path = '$XDG_CONFIG_HOME/fzf/themes/mandara.sh'
+index = 4
+
+[templates.yazi_flavor]
+input_path = 'yazi/flavor.toml.tmpl'
+output_path = '$XDG_CONFIG_HOME/yazi/flavors/mandara.yazi/flavor.toml'
+index = 4
+
+[templates.yazi_theme]
+input_path = 'yazi/theme.toml.tmpl'
+output_path = '$XDG_CONFIG_HOME/yazi/theme.toml'
+index = 4
+
+[templates.yazi_tmtheme]
+input_path = 'yazi/tmtheme.xml.tmpl'
+output_path = '$XDG_CONFIG_HOME/yazi/flavors/mandara.yazi/tmtheme.xml'
+index = 4
+
+[templates.zen_chrome]
+input_path = 'zen-browser/userChrome.css.tmpl'
+output_path = '$XDG_CONFIG_HOME/zen/default/chrome/zen-colors.css'
+index = 4
+
+[templates.zen_content]
+input_path = 'zen-browser/userContent.css.tmpl'
+output_path = '$XDG_CONFIG_HOME/zen/default/chrome/zen-content-colors.css'
+index = 4

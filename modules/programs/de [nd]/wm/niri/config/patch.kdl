@@ -40,28 +40,6 @@ binds {
 }
 
 // ============================================================
-// Noctalia 背景模糊
-// ============================================================
-
-// 全区域模糊（不使用 xray）
-// layer-rule {
-//     match namespace=r#"^noctalia-(background|launcher-overlay|dock)-.*$"#
-//     background-effect {
-//         xray false
-//     }
-// }
-
-// 关闭所有 Noctalia 表面的 xray，使模糊效果更真实
-// （无需显式开启 blur，Noctalia 会自动应用）
-layer-rule {
-    match namespace=r#"^noctalia-(bar-[^"]+|notification|dock|panel)$"#
-    background-effect {
-        xray false
-        // blur false
-    }
-}
-
-// ============================================================
 // 模糊效果
 // ============================================================
 
@@ -102,9 +80,8 @@ window-rule {
 //     }
 // }
 
-// Noctalia 设置窗口 / 桌面门户：浮动
+// 设置窗口 / 桌面门户 / Telegram 媒体查看器：浮动
 window-rule {
-    match app-id=r#"^dev\.noctalia\.Noctalia$"# title=r#"^Noctalia Settings$"#
     match app-id=r#"^xdg-desktop-portal-gtk"#
     match app-id=r#"^org\.telegram\.desktop$"# title=r#"^媒体查看器$"#
     open-floating true
@@ -117,6 +94,5 @@ window-rule {
 // ============================================================
 
 debug {
-    // 允许 Noctalia 的通知操作与窗口激活
     honor-xdg-activation-with-invalid-serial
 }

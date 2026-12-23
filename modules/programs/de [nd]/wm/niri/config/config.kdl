@@ -9,7 +9,8 @@
 include "./binds.kdl"          // 按键绑定
 include "./environment.kdl"    // 环境变量
 // include "./clavis-shell.kdl"   // 旧桌面 shell
-include "./noctalia-shell.kdl" // 桌面 shell
+include "./mandara-shell.kdl"  // Mandara 桌面 shell 集成
+// include "./noctalia-shell.kdl" // 旧 Noctalia shell（已停用，配置保留在文件中并全部注释）
 include "./recent-windows.kdl" // 最近窗口切换（Alt+Tab）
 include "./patch.kdl"          // 补丁 / 特效配置
 // include "./waybar.kdl"      // 旧 Waybar 配置

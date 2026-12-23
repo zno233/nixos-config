@@ -166,8 +166,8 @@
             zle -N zle-line-finish
           fi
 
-          # Noctalia 生成的 fzf 配色（文件存在时才加载）
-          [ -f "$HOME/.config/fzf/themes/noctalia.sh" ] && source "$HOME/.config/fzf/themes/noctalia.sh"
+          # Mandara 自定义模板生成的 fzf 配色（文件存在时才加载）
+          [ -f "$HOME/.config/fzf/themes/mandara.sh" ] && source "$HOME/.config/fzf/themes/mandara.sh"
 
           #  Run Fastfetch on Zsh startup
           #fastfetch
