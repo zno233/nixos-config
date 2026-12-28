@@ -24,7 +24,8 @@
         ## ── Audio player ────────────────────────────────────────────
         fooyin # foobar2k-like
         rox # music player using gpui
-        splayer-next # music player
+        # splayer-next # music player
+        lyren # Lightweight Wayland music player built with C++26, Vulkan and PipeWire
         # spotify
         # tauon # local music player
         # gapless

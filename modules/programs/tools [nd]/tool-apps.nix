@@ -37,7 +37,7 @@
         # tiled # tile map editor
 
         ## ── Misc ────────────────────────────────────────────────────
-        shell-rs # SSH host manager: terminal, SFTP and port forwarding
+        # shell-rs # SSH host manager: terminal, SFTP and port forwarding
         # maa-cli # MaaAssistantArknights
         # windterm # terminal emulator
         # snipaste # screenshot tool

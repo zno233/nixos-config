@@ -81,6 +81,7 @@ window-rule {
     match app-id=r#"^spotify$"#
     match app-id=r#"^sonora$"#
     match app-id=r#"^rox$"#
+    match app-id=r#"^lyren$"#
 
     // 游戏
     match app-id=r#"^steam$"#

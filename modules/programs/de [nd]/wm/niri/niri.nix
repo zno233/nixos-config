@@ -4,13 +4,7 @@
 }:
 {
   flake-file.inputs = {
-    niri = {
-      url = "github:epireyn/niri-flake";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        nixpkgs-stable.follows = "nixpkgs-stable";
-      };
-    };
+    niri.url = "github:epireyn/niri-flake";
   };
 
   flake.modules.nixos.niri =
@@ -18,6 +12,9 @@
       pkgs,
       ...
     }:
+    let
+      niriPkgs = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system};
+    in
     {
       # niri-flake 的二进制缓存
       nix.settings = {
@@ -31,11 +28,7 @@
         inputs.self.modules.homeManager.niri
       ];
 
-      nixpkgs = {
-        overlays = [ inputs.niri.overlays.niri ];
-      };
-
-      services.displayManager.sessionPackages = [ pkgs.niri-unstable ];
+      services.displayManager.sessionPackages = [ niriPkgs.niri-unstable ];
 
       # niri 不提供自己的 portal：截图 / 屏幕共享 / 远程桌面走 GNOME 实现，
       # Secret 走 gnome-keyring；其余接口交给 gtk（gtk 由 nixos.xdg 提供）。
@@ -68,6 +61,7 @@
     }:
     let
       niriConfig = "${config.home.homeDirectory}/zno-config/modules/programs/de [nd]/wm/niri/config";
+      niriPkgs = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
       imports = [
@@ -76,7 +70,7 @@
 
       programs.niri = {
         enable = true;
-        package = pkgs.niri-unstable;
+        package = niriPkgs.niri-unstable;
       };
 
       home = {

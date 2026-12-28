@@ -38,6 +38,10 @@
     {
       home.packages = with pkgs; [
         wpsoffice-wrapped
+        deckcraft
+        wordcraft
+        gridcraft
+        pdfcraft
         # libreoffice
         # onlyoffice-desktopeditors
       ];
