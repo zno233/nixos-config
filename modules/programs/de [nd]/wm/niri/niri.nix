@@ -3,32 +3,31 @@
   ...
 }:
 {
-  flake-file.inputs = {
-    niri.url = "github:epireyn/niri-flake";
-  };
+  # flake-file.inputs = {
+  #   niri.url = "github:epireyn/niri-flake";
+  # };
 
   flake.modules.nixos.niri =
     {
       pkgs,
       ...
     }:
-    let
-      niriPkgs = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system};
-    in
     {
       # niri-flake 的二进制缓存
-      nix.settings = {
-        substituters = [ "https://niri-epireyn.cachix.org?priority=60" ];
-        trusted-public-keys = [
-          "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
-        ];
-      };
+      # nix.settings = {
+      #   substituters = [ "https://niri-epireyn.cachix.org?priority=60" ];
+      #   trusted-public-keys = [
+      #     "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
+      #   ];
+      # };
 
       home-manager.sharedModules = [
         inputs.self.modules.homeManager.niri
       ];
 
-      services.displayManager.sessionPackages = [ niriPkgs.niri-unstable ];
+      # 与迁移前的 niri-flake 模块保持一致：只注册会话与 portal 配置，
+      # 不启用 nixpkgs 的 programs.niri（它会额外引入 nautilus、defaultSession 等）。
+      services.displayManager.sessionPackages = [ pkgs.niri ];
 
       # niri 不提供自己的 portal：截图 / 屏幕共享 / 远程桌面走 GNOME 实现，
       # Secret 走 gnome-keyring；其余接口交给 gtk（gtk 由 nixos.xdg 提供）。
@@ -61,21 +60,22 @@
     }:
     let
       niriConfig = "${config.home.homeDirectory}/zno-config/modules/programs/de [nd]/wm/niri/config";
-      niriPkgs = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system};
     in
     {
-      imports = [
-        inputs.niri.homeModules.niri
-      ];
-
-      programs.niri = {
+      wayland.windowManager.niri = {
         enable = true;
-        package = niriPkgs.niri-unstable;
+        package = pkgs.niri;
+        # 等价于迁移前 niri-flake homeModules.niri：
+        # 只负责 niri 包、xwayland-satellite、portal 集成和 gnome-keyring。
+        xwaylandSatellitePackage = pkgs.xwayland-satellite;
+        portalPackage = pkgs.xdg-desktop-portal-gnome;
+        systemd.enable = false;
       };
+
+      services.gnome-keyring.enable = true;
 
       home = {
         packages = with pkgs; [
-          xwayland-satellite
           wl-clipboard # 核心剪贴板工具
           cliphist # 剪贴板历史记录
           grim # Wayland 截图工具
